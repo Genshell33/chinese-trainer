@@ -1,0 +1,15 @@
+{
+  "name": "HanziLab — Тренажёр китайского",
+  "short_name": "HanziLab",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "sc_pharmacy",
+    "title": "去药店 — В аптеке",
+    "subtitle": "Покупка лекарств и описание симптомов",
+    "themeColor": "#0f766e",
+    "emoji": "🏥",
+    "vocab": [
+      {
+        "hanzi": "药剂师",
+        "pinyin": "yàojìshī",
+        "translation": "фармацевт",
+        "emoji": "👩‍⚕️"
+      },
+      {
+        "hanzi": "处方",
+        "pinyin": "chǔfāng",
+        "translation": "рецепт",
+        "emoji": "📋"
+      },
+      {
+        "hanzi": "症状",
+        "pinyin": "zhèngzhuàng",
+        "translation": "симптомы",
+        "emoji": "🤒"
+      },
+      {
+        "hanzi": "说明书",
+        "pinyin": "shuōmíngshū",
+        "translation": "инструкция",
+        "emoji": "📄"
+      },
+      {
+        "hanzi": "体温计",
+        "pinyin": "tǐwēnjì",
+        "translation": "термометр",
+        "emoji": "🌡️"
+      },
+      {
+        "hanzi": "退烧药",
+        "pinyin": "tuìshāo yào",
+        "translation": "жаропонижающее",
+        "emoji": "❄️"
+      },
+      {
+        "hanzi": "感冒药",
+        "pinyin": "gǎnmào yào",
+        "translation": "от простуды",
+        "emoji": "🤧"
+      },
+      {
+        "hanzi": "止咳药",
+        "pinyin": "zhǐké yào",
+        "translation": "от кашля",
+        "emoji": "🧴"
+      },
+      {
+        "hanzi": "创可贴",
+        "pinyin": "chuàngkětiē",
+        "translation": "пластырь",
+        "emoji": "🩹"
+      },
+      {
+        "hanzi": "胃药",
+        "pinyin": "wèi yào",
+        "translation": "от желудка",
+        "emoji": "💊"
+      },
+      {
+        "hanzi": "止痛药",
+        "pinyin": "zhǐtòng yào",
+        "translation": "обезболивающее",
+        "emoji": "💊"
+      }
+    ],
+    "dialogue": [
+      {
+        "role": "user",
+        "speaker": "Вы (Покупатель)",
+        "prompt": "Поздоровайтесь и скажите, что хотите купить лекарство от простуды.",
+        "hanzi": "你好！我想买感冒药。",
+        "pinyin": "Nǐ hǎo! Wǒ xiǎng mǎi gǎnmào yào.",
+        "translation": "Здравствуйте! Я хочу купить лекарство от простуды.",
+        "distractors": [
+          {
+            "hanzi": "你好！我想买两本词典。",
+            "pinyin": "Nǐ hǎo! Wǒ xiǎng mǎi liǎng běn cídiǎn."
+          },
+          {
+            "hanzi": "请问，图书馆在哪儿？",
+            "pinyin": "Qǐngwèn, túshūguǎn zài nǎr?"
+          }
+        ]
+      },
+      {
+        "role": "npc",
+        "speaker": "药剂师 (Фармацевт)",
+        "hanzi": "你有什么症状？",
+        "pinyin": "Nǐ yǒu shénme zhèngzhuàng?",
+        "translation": "Какие у вас симптомы?"
+      },
+      {
+        "role": "user",
+        "speaker": "Вы (Покупатель)",
+        "prompt": "Скажите, что у вас небольшая температура и кашель.",
+        "hanzi": "我有点发烧，还咳嗽。",
+        "pinyin": "Wǒ yǒu diǎn fāshāo, hái késòu.",
+        "translation": "У меня небольшая температура и кашель.",
+        "distractors": [
+          {
+            "hanzi": "我不喝咖啡，我喝茶。",
+            "pinyin": "Wǒ bù hē kāfēi, wǒ hē chá."
+          },
+          {
+            "hanzi": "我是俄罗斯留学生。",
+            "pinyin": "Wǒ shì Éluósī liúxuéshēng."
+          }
+        ]
+      },
+      {
+        "role": "npc",
+        "speaker": "药剂师 (Фармацевт)",
+        "hanzi": "我给你这种药，一天吃三次。",
+        "pinyin": "Wǒ gěi nǐ zhè zhǒng yào, yìtiān chī sāncì.",
+        "translation": "Я дам вам это лекарство, принимайте три раза в день."
+      },
+      {
+        "role": "user",
+        "speaker": "Вы (Покупатель)",
+        "prompt": "Поблагодарите фармацевта.",
+        "hanzi": "好的，谢谢！",
+        "pinyin": "Hǎo de, xièxie!",
+        "translation": "Хорошо, спасибо!",
+        "distractors": [
+          {
+            "hanzi": "不客气！",
+            "pinyin": "Bú kèqi!"
+          },
+          {
+            "hanzi": "您贵姓？",
+            "pinyin": "Nín guìxìng?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc_library",
+    "title": "在图书馆 — В библиотеке (Ур. 1–16)",
+    "subtitle": "Знакомство и разговор про книги и учёбу",
+    "themeColor": "#9a3412",
+    "emoji": "📚",
+    "vocab": [
+      {
+        "hanzi": "图书馆",
+        "pinyin": "túshūguǎn",
+        "translation": "библиотека",
+        "emoji": "🏛️"
+      },
+      {
+        "hanzi": "借",
+        "pinyin": "jiè",
+        "translation": "брать (книгу)",
+        "emoji": "📖"
+      },
+      {
+        "hanzi": "词典",
+        "pinyin": "cídiǎn",
+        "translation": "словарь",
+        "emoji": "📙"
+      },
+      {
+        "hanzi": "杂志",
+        "pinyin": "zázhì",
+        "translation": "журнал",
+        "emoji": "📑"
+      },
+      {
+        "hanzi": "宿舍",
+        "pinyin": "sùshè",
+        "translation": "общежитие",
+        "emoji": "🏢"
+      },
+      {
+        "hanzi": "互相帮助",
+        "pinyin": "hùxiāng bāngzhù",
+        "translation": "помогать друг другу",
+        "emoji": "🤝"
+      }
+    ],
+    "dialogue": [
+      {
+        "role": "npc",
+        "speaker": "王老师 / Одногруппник",
+        "hanzi": "你好！你去哪儿？",
+        "pinyin": "Nǐ hǎo! Nǐ qù nǎr?",
+        "translation": "Привет! Куда ты идёшь?"
+      },
+      {
+        "role": "user",
+        "speaker": "Вы",
+        "prompt": "Ответьте, что идёте в библиотеку взять словарь.",
+        "hanzi": "我去图书馆借一本汉语词典。",
+        "pinyin": "Wǒ qù túshūguǎn jiè yì běn Hànyǔ cídiǎn.",
+        "translation": "Я иду в библиотеку взять словарь китайского языка.",
+        "distractors": [
+          {
+            "hanzi": "我在商店买五件衬衫。",
+            "pinyin": "Wǒ zài shāngdiàn mǎi wǔ jiàn chènshān."
+          },
+          {
+            "hanzi": "我家有四口人。",
+            "pinyin": "Wǒ jiā yǒu sì kǒu rén."
+          }
+        ]
+      },
+      {
+        "role": "npc",
+        "speaker": "Одногруппник",
+        "hanzi": "你常去阅览室看书吗？",
+        "pinyin": "Nǐ cháng qù yuèlǎnshì kànshū ma?",
+        "translation": "Ты часто ходишь читать в читальный зал?"
+      },
+      {
+        "role": "user",
+        "speaker": "Вы",
+        "prompt": "Скажите, что часто ходите туда, а вечером занимаетесь в общежитии.",
+        "hanzi": "我常去那儿，晚上我在宿舍学习。",
+        "pinyin": "Wǒ cháng qù nàr, wǎnshang wǒ zài sùshè xuéxí.",
+        "translation": "Я часто хожу туда, а вечером занимаюсь в общежитии.",
+        "distractors": [
+          {
+            "hanzi": "这张票不是我的。",
+            "pinyin": "Zhè zhāng piào bú shì wǒ de."
+          },
+          {
+            "hanzi": "爸爸是工程师。",
+            "pinyin": "Bàba shì gōngchéngshī."
+          }
+        ]
+      }
+    ]
+  }
+]

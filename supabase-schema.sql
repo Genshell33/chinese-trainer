@@ -1,4 +1,4 @@
--- Выполните этот SQL в Supabase -> SQL Editor при подключении облачной БД
+-- Выполните этот SQL один раз в Supabase -> SQL Editor -> New query -> Run
 
 create table if not exists public.user_state (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -13,6 +13,8 @@ create table if not exists public.user_state (
 );
 
 alter table public.user_state enable row level security;
+
+drop policy if exists "Users manage own state" on public.user_state;
 
 create policy "Users manage own state"
 on public.user_state

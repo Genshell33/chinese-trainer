@@ -2468,5 +2468,375 @@
     "example": "吃止痛药",
     "measureWord": "",
     "emoji": "💊"
+  },
+  {
+    "id": "w_248",
+    "sectionId": 13,
+    "hanzi": "纪念品",
+    "pinyin": "jìniànpǐn",
+    "translation": "сувенир",
+    "example": "我想买纪念品。",
+    "measureWord": "个",
+    "emoji": "🎁"
+  },
+  {
+    "id": "w_249",
+    "sectionId": 13,
+    "hanzi": "钥匙扣",
+    "pinyin": "yàoshikòu",
+    "translation": "брелок",
+    "example": "这个钥匙扣很可爱。",
+    "measureWord": "个",
+    "emoji": "🔑"
+  },
+  {
+    "id": "w_250",
+    "sectionId": 13,
+    "hanzi": "扇子",
+    "pinyin": "shànzi",
+    "translation": "веер",
+    "example": "我想看看扇子。",
+    "measureWord": "把",
+    "emoji": "🪭"
+  },
+  {
+    "id": "w_251",
+    "sectionId": 13,
+    "hanzi": "冰箱贴",
+    "pinyin": "bīngxiāngtiē",
+    "translation": "магнит (на холодильник)",
+    "example": "买一个熊猫冰箱贴。",
+    "measureWord": "个",
+    "emoji": "🧲"
+  },
+  {
+    "id": "w_252",
+    "sectionId": 13,
+    "hanzi": "茶具",
+    "pinyin": "chájù",
+    "translation": "чайный набор",
+    "example": "这套茶具多少钱？",
+    "measureWord": "套",
+    "emoji": "🫖"
+  },
+  {
+    "id": "w_253",
+    "sectionId": 13,
+    "hanzi": "明信片",
+    "pinyin": "míngxìnpiàn",
+    "translation": "открытка",
+    "example": "买三张明信片。",
+    "measureWord": "张",
+    "emoji": "🖼️"
+  },
+  {
+    "id": "w_254",
+    "sectionId": 13,
+    "hanzi": "手工艺品",
+    "pinyin": "shǒugōngyìpǐn",
+    "translation": "изделие ручной работы",
+    "example": "这是手工艺品。",
+    "measureWord": "件",
+    "emoji": "🏺"
+  },
+  {
+    "id": "w_255",
+    "sectionId": 13,
+    "hanzi": "包",
+    "pinyin": "bāo",
+    "translation": "сумка",
+    "example": "一个熊猫包。",
+    "measureWord": "个",
+    "emoji": "👜"
+  },
+  {
+    "id": "w_256",
+    "sectionId": 13,
+    "hanzi": "T恤",
+    "pinyin": "T-xù",
+    "translation": "футболка",
+    "example": "一件白色T恤。",
+    "measureWord": "件",
+    "emoji": "👕"
+  },
+  {
+    "id": "w_257",
+    "sectionId": 13,
+    "hanzi": "元",
+    "pinyin": "yuán",
+    "translation": "юань (денежная единица)",
+    "example": "这个是五十元。",
+    "measureWord": "",
+    "emoji": "💴"
+  },
+  {
+    "id": "w_258",
+    "sectionId": 13,
+    "hanzi": "当然",
+    "pinyin": "dāngrán",
+    "translation": "конечно",
+    "example": "当然可以！",
+    "measureWord": "",
+    "emoji": "👌"
+  },
+  {
+    "id": "w_259",
+    "sectionId": 14,
+    "hanzi": "火车站",
+    "pinyin": "huǒchēzhàn",
+    "translation": "вокзал",
+    "example": "我在火车站。",
+    "measureWord": "个",
+    "emoji": "🚉"
+  },
+  {
+    "id": "w_260",
+    "sectionId": 14,
+    "hanzi": "售票处",
+    "pinyin": "shòupiàochù",
+    "translation": "касса",
+    "example": "售票处在哪儿？",
+    "measureWord": "个",
+    "emoji": "🎫"
+  },
+  {
+    "id": "w_261",
+    "sectionId": 14,
+    "hanzi": "车票",
+    "pinyin": "chēpiào",
+    "translation": "билет (на поезд)",
+    "example": "我买了车票。",
+    "measureWord": "张",
+    "emoji": "🎟️"
+  },
+  {
+    "id": "w_262",
+    "sectionId": 14,
+    "hanzi": "安检",
+    "pinyin": "ānjiǎn",
+    "translation": "досмотр",
+    "example": "请先过安检。",
+    "measureWord": "",
+    "emoji": "🛃"
+  },
+  {
+    "id": "w_263",
+    "sectionId": 14,
+    "hanzi": "进站口",
+    "pinyin": "jìnzhànkǒu",
+    "translation": "вход на вокзал",
+    "example": "进站口在这儿。",
+    "measureWord": "个",
+    "emoji": "🚪"
+  },
+  {
+    "id": "w_264",
+    "sectionId": 14,
+    "hanzi": "出站口",
+    "pinyin": "chūzhànkǒu",
+    "translation": "выход с вокзала",
+    "example": "出站口在那儿。",
+    "measureWord": "个",
+    "emoji": "🚶"
+  },
+  {
+    "id": "w_265",
+    "sectionId": 14,
+    "hanzi": "候车室",
+    "pinyin": "hòuchēshì",
+    "translation": "зал ожидания",
+    "example": "在候车室等车。",
+    "measureWord": "个",
+    "emoji": "🪑"
+  },
+  {
+    "id": "w_266",
+    "sectionId": 14,
+    "hanzi": "检票口",
+    "pinyin": "jiǎnpiàokǒu",
+    "translation": "турникеты, контроль билетов",
+    "example": "去三号检票口。",
+    "measureWord": "个",
+    "emoji": "🚧"
+  },
+  {
+    "id": "w_267",
+    "sectionId": 14,
+    "hanzi": "站台",
+    "pinyin": "zhàntái",
+    "translation": "платформа",
+    "example": "去北京的火车在三站台。",
+    "measureWord": "个",
+    "emoji": "🛤️"
+  },
+  {
+    "id": "w_268",
+    "sectionId": 14,
+    "hanzi": "行李",
+    "pinyin": "xíngli",
+    "translation": "багаж",
+    "example": "我的行李很重。",
+    "measureWord": "件",
+    "emoji": "🧳"
+  },
+  {
+    "id": "w_269",
+    "sectionId": 14,
+    "hanzi": "列车",
+    "pinyin": "lièchē",
+    "translation": "поезд (состав)",
+    "example": "高速列车",
+    "measureWord": "列",
+    "emoji": "🚄"
+  },
+  {
+    "id": "w_270",
+    "sectionId": 14,
+    "hanzi": "火车",
+    "pinyin": "huǒchē",
+    "translation": "поезд",
+    "example": "坐火车去北京。",
+    "measureWord": "列",
+    "emoji": "🚆"
+  },
+  {
+    "id": "w_271",
+    "sectionId": 14,
+    "hanzi": "发车",
+    "pinyin": "fāchē",
+    "translation": "отправление поезда",
+    "example": "几点发车？十点二十分。",
+    "measureWord": "",
+    "emoji": "🕒"
+  },
+  {
+    "id": "w_272",
+    "sectionId": 15,
+    "hanzi": "理发店",
+    "pinyin": "lǐfàdiàn",
+    "translation": "парикмахерская",
+    "example": "我去理发店。",
+    "measureWord": "家",
+    "emoji": "💈"
+  },
+  {
+    "id": "w_273",
+    "sectionId": 15,
+    "hanzi": "理发师",
+    "pinyin": "lǐfàshī",
+    "translation": "парикмахер",
+    "example": "理发师很友好。",
+    "measureWord": "个",
+    "emoji": "💇"
+  },
+  {
+    "id": "w_274",
+    "sectionId": 15,
+    "hanzi": "理发",
+    "pinyin": "lǐfà",
+    "translation": "стричься",
+    "example": "你好！我想理发。",
+    "measureWord": "",
+    "emoji": "✂️"
+  },
+  {
+    "id": "w_275",
+    "sectionId": 15,
+    "hanzi": "理发椅",
+    "pinyin": "lǐfàyǐ",
+    "translation": "кресло для стрижки",
+    "example": "请坐理发椅。",
+    "measureWord": "把",
+    "emoji": "🪑"
+  },
+  {
+    "id": "w_276",
+    "sectionId": 15,
+    "hanzi": "围布",
+    "pinyin": "wéibù",
+    "translation": "накидка (в парикмахерской)",
+    "example": "围布",
+    "measureWord": "块",
+    "emoji": "🧣"
+  },
+  {
+    "id": "w_277",
+    "sectionId": 15,
+    "hanzi": "剪刀",
+    "pinyin": "jiǎndāo",
+    "translation": "ножницы",
+    "example": "用剪刀剪头发。",
+    "measureWord": "把",
+    "emoji": "✂️"
+  },
+  {
+    "id": "w_278",
+    "sectionId": 15,
+    "hanzi": "梳子",
+    "pinyin": "shūzi",
+    "translation": "расчёска",
+    "example": "一把梳子",
+    "measureWord": "把",
+    "emoji": "🪮"
+  },
+  {
+    "id": "w_279",
+    "sectionId": 15,
+    "hanzi": "吹风机",
+    "pinyin": "chuīfēngjī",
+    "translation": "фен",
+    "example": "用吹风机吹干。",
+    "measureWord": "个",
+    "emoji": "💨"
+  },
+  {
+    "id": "w_280",
+    "sectionId": 15,
+    "hanzi": "发型",
+    "pinyin": "fàxíng",
+    "translation": "причёска",
+    "example": "你想要什么发型？",
+    "measureWord": "个",
+    "emoji": "💁"
+  },
+  {
+    "id": "w_281",
+    "sectionId": 15,
+    "hanzi": "洗发水",
+    "pinyin": "xǐfàshuǐ",
+    "translation": "шампунь",
+    "example": "洗发水",
+    "measureWord": "瓶",
+    "emoji": "🧴"
+  },
+  {
+    "id": "w_282",
+    "sectionId": 15,
+    "hanzi": "护发素",
+    "pinyin": "hùfàsù",
+    "translation": "бальзам для волос",
+    "example": "护发素",
+    "measureWord": "瓶",
+    "emoji": "🧴"
+  },
+  {
+    "id": "w_283",
+    "sectionId": 15,
+    "hanzi": "洗头",
+    "pinyin": "xǐtóu",
+    "translation": "мыть голову",
+    "example": "还需要洗头吗？",
+    "measureWord": "",
+    "emoji": "🚿"
+  },
+  {
+    "id": "w_284",
+    "sectionId": 15,
+    "hanzi": "稍等",
+    "pinyin": "shāoděng",
+    "translation": "немного подождать",
+    "example": "好的，请稍等。",
+    "measureWord": "",
+    "emoji": "⏳"
   }
 ]

@@ -1,10 +1,196 @@
 [
   {
+    "id": "sc_souvenirs",
+    "title": "买纪念品 — Покупка сувениров",
+    "subtitle": "Выбираем подарки, уточняем цену и цвета",
+    "image": "./scenes/souvenirs.jpg",
+    "fallbackGradient": "linear-gradient(155deg, #7c2d12 0%, #b45309 48%, #3b1706 100%)",
+    "accent": "#2563eb",
+    "emoji": "🐼",
+    "npcName": "Сяо Мэй (小梅) · Продавщица",
+    "playerName": "Вы (你)",
+    "vocab": [
+      {
+        "hanzi": "纪念品",
+        "pinyin": "jìniànpǐn",
+        "translation": "сувенир",
+        "emoji": "🎁"
+      },
+      {
+        "hanzi": "钥匙扣",
+        "pinyin": "yàoshikòu",
+        "translation": "брелок",
+        "emoji": "🔑"
+      },
+      {
+        "hanzi": "扇子",
+        "pinyin": "shànzi",
+        "translation": "веер",
+        "emoji": "🪭"
+      },
+      {
+        "hanzi": "冰箱贴",
+        "pinyin": "bīngxiāngtiē",
+        "translation": "магнит",
+        "emoji": "🧲"
+      },
+      {
+        "hanzi": "茶具",
+        "pinyin": "chájù",
+        "translation": "чайный набор",
+        "emoji": "🫖"
+      },
+      {
+        "hanzi": "明信片",
+        "pinyin": "míngxìnpiàn",
+        "translation": "открытка",
+        "emoji": "🖼️"
+      },
+      {
+        "hanzi": "手工艺品",
+        "pinyin": "shǒugōngyìpǐn",
+        "translation": "ручная работа",
+        "emoji": "🏺"
+      },
+      {
+        "hanzi": "包",
+        "pinyin": "bāo",
+        "translation": "сумка",
+        "emoji": "👜"
+      },
+      {
+        "hanzi": "T恤",
+        "pinyin": "T-xù",
+        "translation": "футболка",
+        "emoji": "👕"
+      }
+    ],
+    "startNode": "s1",
+    "nodes": {
+      "s1": {
+        "speaker": "npc",
+        "speakerLabel": "Сяо Мэй (小梅) · Продавщица",
+        "hanzi": "你好！欢迎光临！这个熊猫纪念品是手工艺品，特别受欢迎。",
+        "pinyin": "Nǐ hǎo! Huānyíng guānglín! Zhège xióngmāo jìniànpǐn shì shǒugōngyìpǐn, tèbié shòu huānyíng.",
+        "translation": "Здравствуйте! Добро пожаловать! Этот сувенир-панда ручной работы, он очень популярный.",
+        "choices": [
+          {
+            "hanzi": "你好！这个多少钱？",
+            "pinyin": "Nǐ hǎo! Zhège duōshǎo qián?",
+            "translation": "Здравствуйте! Сколько это стоит?",
+            "next": "s2_price"
+          },
+          {
+            "hanzi": "我可以看看扇子或者茶具吗？",
+            "pinyin": "Wǒ kěyǐ kànkan shànzi huòzhě chájù ma?",
+            "translation": "Можно посмотреть веера или чайный набор?",
+            "next": "s2_fan"
+          },
+          {
+            "hanzi": "请问，去北京的火车在哪个站台？",
+            "pinyin": "Qǐngwèn, qù Běijīng de huǒchē zài nǎge zhàntái?",
+            "translation": "Подскажите, на какой платформе поезд до Пекина?",
+            "wrongReply": {
+              "hanzi": "哈哈，这儿是纪念品店，不是火车站哦！",
+              "pinyin": "Hāhā, zhèr shì jìniànpǐn diàn, bú shì huǒchēzhàn o!",
+              "translation": "Ха-ха, это же сувенирная лавка, а не вокзал! Попробуйте другую фразу."
+            }
+          }
+        ]
+      },
+      "s2_price": {
+        "speaker": "npc",
+        "speakerLabel": "Сяо Мэй (小梅) · Продавщица",
+        "hanzi": "这个是五十元。那边还有冰箱贴和钥匙扣。",
+        "pinyin": "Zhège shì wǔshí yuán. Nàbiān hái yǒu bīngxiāngtiē hé yàoshikòu.",
+        "translation": "Это стоит 50 юаней. Там ещё есть магниты и брелоки.",
+        "choices": [
+          {
+            "hanzi": "我可以看看其他的颜色吗？",
+            "pinyin": "Wǒ kěyǐ kànkan qítā de yánsè ma?",
+            "translation": "Можно посмотреть другие цвета?",
+            "next": "s3_colors"
+          },
+          {
+            "hanzi": "太好了，我买一个。",
+            "pinyin": "Tài hǎo le, wǒ mǎi yí gè.",
+            "translation": "Отлично, я беру один.",
+            "next": "s4_end"
+          },
+          {
+            "hanzi": "我有点发烧，还咳嗽。",
+            "pinyin": "Wǒ yǒudiǎn fāshāo, hái késòu.",
+            "translation": "У меня небольшая температура и кашель.",
+            "wrongReply": {
+              "hanzi": "哎呀，你生病了吗？那你应该去药店，我们这儿只卖纪念品！",
+              "pinyin": "Āiyā, nǐ shēngbìng le ma? Nà nǐ yīnggāi qù yàodiàn, wǒmen zhèr zhǐ mài jìniànpǐn!",
+              "translation": "Ой, вы заболели? Тогда лучше в аптеку — мы продаём только сувениры!"
+            }
+          }
+        ]
+      },
+      "s2_fan": {
+        "speaker": "npc",
+        "speakerLabel": "Сяо Мэй (小梅) · Продавщица",
+        "hanzi": "当然可以！这把扇子是三十元，茶具是一百元。",
+        "pinyin": "Dāngrán kěyǐ! Zhè bǎ shànzi shì sānshí yuán, chájù shì yìbǎi yuán.",
+        "translation": "Конечно можно! Этот веер стоит 30 юаней, а чайный набор — 100 юаней.",
+        "choices": [
+          {
+            "hanzi": "我可以看看其他的颜色吗？",
+            "pinyin": "Wǒ kěyǐ kànkan qítā de yánsè ma?",
+            "translation": "Можно посмотреть другие цвета?",
+            "next": "s3_colors"
+          },
+          {
+            "hanzi": "我买这把扇子和两张明信片。",
+            "pinyin": "Wǒ mǎi zhè bǎ shànzi hé liǎng zhāng míngxìnpiàn.",
+            "translation": "Я возьму этот веер и две открытки.",
+            "next": "s4_end"
+          }
+        ]
+      },
+      "s3_colors": {
+        "speaker": "npc",
+        "speakerLabel": "Сяо Мэй (小梅) · Продавщица",
+        "hanzi": "当然可以！有红色、浅蓝色，还有白色。你喜欢哪个？",
+        "pinyin": "Dāngrán kěyǐ! Yǒu hóngsè, qiǎn lánsè, hái yǒu báisè. Nǐ xǐhuan nǎge?",
+        "translation": "Конечно! Есть красный, светло-голубой и белый. Какой вам нравится?",
+        "choices": [
+          {
+            "hanzi": "我喜欢浅蓝色的，我买一个。",
+            "pinyin": "Wǒ xǐhuan qiǎn lánsè de, wǒ mǎi yí gè.",
+            "translation": "Мне нравится светло-голубой, беру один.",
+            "next": "s4_end"
+          },
+          {
+            "hanzi": "红色的很漂亮，我买一个，还要一个包。",
+            "pinyin": "Hóngsè de hěn piàoliang, wǒ mǎi yí gè, hái yào yí gè bāo.",
+            "translation": "Красный очень красивый, беру один и ещё сумку.",
+            "next": "s4_end"
+          }
+        ]
+      },
+      "s4_end": {
+        "speaker": "npc",
+        "speakerLabel": "Сяо Мэй (小梅) · Продавщица",
+        "hanzi": "好的，给你装好！谢谢惠顾，欢迎下次再来！",
+        "pinyin": "Hǎo de, gěi nǐ zhuānghǎo! Xièxie huìgù, huānyíng xiàcì zài lái!",
+        "translation": "Хорошо, сейчас упакую! Спасибо за покупку, приходите ещё!",
+        "isEnd": true
+      }
+    }
+  },
+  {
     "id": "sc_pharmacy",
     "title": "去药店 — В аптеке",
     "subtitle": "Покупка лекарств и описание симптомов",
-    "themeColor": "#0f766e",
-    "emoji": "🏥",
+    "image": "./scenes/pharmacy.jpg",
+    "fallbackGradient": "linear-gradient(155deg, #0f766e 0%, #115e59 50%, #042f2e 100%)",
+    "accent": "#0f766e",
+    "emoji": "💊",
+    "npcName": "药剂师 · Фармацевт",
+    "playerName": "Вы (你)",
     "vocab": [
       {
         "hanzi": "药剂师",
@@ -73,83 +259,467 @@
         "emoji": "💊"
       }
     ],
-    "dialogue": [
-      {
-        "role": "user",
-        "speaker": "Вы (Покупатель)",
-        "prompt": "Поздоровайтесь и скажите, что хотите купить лекарство от простуды.",
-        "hanzi": "你好！我想买感冒药。",
-        "pinyin": "Nǐ hǎo! Wǒ xiǎng mǎi gǎnmào yào.",
-        "translation": "Здравствуйте! Я хочу купить лекарство от простуды.",
-        "distractors": [
+    "startNode": "p1",
+    "nodes": {
+      "p1": {
+        "speaker": "npc",
+        "speakerLabel": "药剂师 · Фармацевт",
+        "hanzi": "你好！请问你想买什么药？",
+        "pinyin": "Nǐ hǎo! Qǐngwèn nǐ xiǎng mǎi shénme yào?",
+        "translation": "Здравствуйте! Подскажите, какое лекарство вы хотите купить?",
+        "choices": [
           {
-            "hanzi": "你好！我想买两本词典。",
-            "pinyin": "Nǐ hǎo! Wǒ xiǎng mǎi liǎng běn cídiǎn."
+            "hanzi": "你好！我想买感冒药。",
+            "pinyin": "Nǐ hǎo! Wǒ xiǎng mǎi gǎnmào yào.",
+            "translation": "Здравствуйте! Я хочу купить лекарство от простуды.",
+            "next": "p2_cold"
           },
           {
-            "hanzi": "请问，图书馆在哪儿？",
-            "pinyin": "Qǐngwèn, túshūguǎn zài nǎr?"
+            "hanzi": "你好！我想买体温计和创可贴。",
+            "pinyin": "Nǐ hǎo! Wǒ xiǎng mǎi tǐwēnjì hé chuàngkětiē.",
+            "translation": "Здравствуйте! Я хочу купить термометр и пластырь.",
+            "next": "p2_kit"
+          },
+          {
+            "hanzi": "你好！我想剪短一点儿。",
+            "pinyin": "Nǐ hǎo! Wǒ xiǎng jiǎn duǎn yìdiǎnr.",
+            "translation": "Здравствуйте! Я хочу подстричься покороче.",
+            "wrongReply": {
+              "hanzi": "这里是药店，理发店在旁边哦！",
+              "pinyin": "Zhèlǐ shì yàodiàn, lǐfàdiàn zài pángbiān o!",
+              "translation": "Это аптека, а парикмахерская рядом! Попробуйте другой вариант."
+            }
           }
         ]
       },
-      {
-        "role": "npc",
-        "speaker": "药剂师 (Фармацевт)",
-        "hanzi": "你有什么症状？",
-        "pinyin": "Nǐ yǒu shénme zhèngzhuàng?",
-        "translation": "Какие у вас симптомы?"
-      },
-      {
-        "role": "user",
-        "speaker": "Вы (Покупатель)",
-        "prompt": "Скажите, что у вас небольшая температура и кашель.",
-        "hanzi": "我有点发烧，还咳嗽。",
-        "pinyin": "Wǒ yǒu diǎn fāshāo, hái késòu.",
-        "translation": "У меня небольшая температура и кашель.",
-        "distractors": [
+      "p2_cold": {
+        "speaker": "npc",
+        "speakerLabel": "药剂师 · Фармацевт",
+        "hanzi": "你有什么症状？有处方吗？",
+        "pinyin": "Nǐ yǒu shénme zhèngzhuàng? Yǒu chǔfāng ma?",
+        "translation": "Какие у вас симптомы? У вас есть рецепт?",
+        "choices": [
           {
-            "hanzi": "我不喝咖啡，我喝茶。",
-            "pinyin": "Wǒ bù hē kāfēi, wǒ hē chá."
+            "hanzi": "我有点发烧，还咳嗽。",
+            "pinyin": "Wǒ yǒudiǎn fāshāo, hái késòu.",
+            "translation": "У меня небольшая температура и кашель.",
+            "next": "p3_med"
           },
           {
-            "hanzi": "我是俄罗斯留学生。",
-            "pinyin": "Wǒ shì Éluósī liúxuéshēng."
+            "hanzi": "我只是有点头疼，想买止痛药。",
+            "pinyin": "Wǒ zhǐshì yǒudiǎn tóuténg, xiǎng mǎi zhǐtòng yào.",
+            "translation": "У меня только немного болит голова, хочу обезболивающее.",
+            "next": "p3_med"
+          },
+          {
+            "hanzi": "我们班有十六个学生。",
+            "pinyin": "Wǒmen bān yǒu shíliù gè xuésheng.",
+            "translation": "В нашей группе шестнадцать студентов.",
+            "wrongReply": {
+              "hanzi": "嗯？我是问你哪里不舒服呀。",
+              "pinyin": "Ńg? Wǒ shì wèn nǐ nǎlǐ bù shūfu ya.",
+              "translation": "Хм? Я спрашиваю, что именно у вас болит!"
+            }
           }
         ]
       },
-      {
-        "role": "npc",
-        "speaker": "药剂师 (Фармацевт)",
-        "hanzi": "我给你这种药，一天吃三次。",
-        "pinyin": "Wǒ gěi nǐ zhè zhǒng yào, yìtiān chī sāncì.",
-        "translation": "Я дам вам это лекарство, принимайте три раза в день."
-      },
-      {
-        "role": "user",
-        "speaker": "Вы (Покупатель)",
-        "prompt": "Поблагодарите фармацевта.",
-        "hanzi": "好的，谢谢！",
-        "pinyin": "Hǎo de, xièxie!",
-        "translation": "Хорошо, спасибо!",
-        "distractors": [
+      "p2_kit": {
+        "speaker": "npc",
+        "speakerLabel": "药剂师 · Фармацевт",
+        "hanzi": "好的，体温计和创可贴在这儿。还需要别的药品吗？",
+        "pinyin": "Hǎo de, tǐwēnjì hé chuàngkětiē zài zhèr. Hái xūyào biéde yàopǐn ma?",
+        "translation": "Хорошо, термометр и пластырь вот здесь. Нужны ещё какие-нибудь препараты?",
+        "choices": [
           {
-            "hanzi": "不客气！",
-            "pinyin": "Bú kèqi!"
+            "hanzi": "我还想买退烧药和止咳药。",
+            "pinyin": "Wǒ hái xiǎng mǎi tuìshāo yào hé zhǐké yào.",
+            "translation": "Я ещё хочу купить жаропонижающее и лекарство от кашля.",
+            "next": "p3_med"
           },
           {
-            "hanzi": "您贵姓？",
-            "pinyin": "Nín guìxìng?"
+            "hanzi": "不用了，谢谢！",
+            "pinyin": "Búyòng le, xièxie!",
+            "translation": "Больше не нужно, спасибо!",
+            "next": "p4_end"
           }
         ]
+      },
+      "p3_med": {
+        "speaker": "npc",
+        "speakerLabel": "药剂师 · Фармацевт",
+        "hanzi": "我给你这种药，一天吃三次。回去看一下儿说明书。",
+        "pinyin": "Wǒ gěi nǐ zhè zhǒng yào, yìtiān chī sāncì. Huíqù kàn yíxiàr shuōmíngshū.",
+        "translation": "Я дам вам это лекарство, принимать три раза в день. Дома посмотрите инструкцию.",
+        "choices": [
+          {
+            "hanzi": "好的，谢谢！",
+            "pinyin": "Hǎo de, xièxie!",
+            "translation": "Хорошо, спасибо!",
+            "next": "p4_end"
+          },
+          {
+            "hanzi": "明白了，谢谢您！",
+            "pinyin": "Míngbai le, xièxie nín!",
+            "translation": "Понял(а), большое спасибо Вам!",
+            "next": "p4_end"
+          }
+        ]
+      },
+      "p4_end": {
+        "speaker": "npc",
+        "speakerLabel": "药剂师 · Фармацевт",
+        "hanzi": "不客气！多喝热水，祝你早日康复！",
+        "pinyin": "Bú kèqi! Duō hē rèshuǐ, zhù nǐ zǎorì kāngfù!",
+        "translation": "Не за что! Пейте побольше тёплой воды, скорейшего выздоровления!",
+        "isEnd": true
       }
-    ]
+    }
+  },
+  {
+    "id": "sc_station",
+    "title": "在火车站 — На вокзале",
+    "subtitle": "Ищем платформу и уточняем время отправления",
+    "image": "./scenes/station.jpg",
+    "fallbackGradient": "linear-gradient(155deg, #1e3a8a 0%, #1d4ed8 48%, #0f172a 100%)",
+    "accent": "#1d4ed8",
+    "emoji": "🚄",
+    "npcName": "乘务员 · Сотрудница вокзала",
+    "playerName": "Вы (你)",
+    "vocab": [
+      {
+        "hanzi": "售票处",
+        "pinyin": "shòupiàochù",
+        "translation": "касса",
+        "emoji": "🎫"
+      },
+      {
+        "hanzi": "车票",
+        "pinyin": "chēpiào",
+        "translation": "билет",
+        "emoji": "🎟️"
+      },
+      {
+        "hanzi": "安检",
+        "pinyin": "ānjiǎn",
+        "translation": "досмотр",
+        "emoji": "🛃"
+      },
+      {
+        "hanzi": "进站口",
+        "pinyin": "jìnzhànkǒu",
+        "translation": "вход на вокзал",
+        "emoji": "🚪"
+      },
+      {
+        "hanzi": "出站口",
+        "pinyin": "chūzhànkǒu",
+        "translation": "выход с вокзала",
+        "emoji": "🚶"
+      },
+      {
+        "hanzi": "候车室",
+        "pinyin": "hòuchēshì",
+        "translation": "зал ожидания",
+        "emoji": "🪑"
+      },
+      {
+        "hanzi": "检票口",
+        "pinyin": "jiǎnpiàokǒu",
+        "translation": "турникеты",
+        "emoji": "🚧"
+      },
+      {
+        "hanzi": "站台",
+        "pinyin": "zhàntái",
+        "translation": "платформа",
+        "emoji": "🛤️"
+      },
+      {
+        "hanzi": "行李",
+        "pinyin": "xíngli",
+        "translation": "багаж",
+        "emoji": "🧳"
+      },
+      {
+        "hanzi": "列车",
+        "pinyin": "lièchē",
+        "translation": "поезд",
+        "emoji": "🚄"
+      },
+      {
+        "hanzi": "座位",
+        "pinyin": "zuòwèi",
+        "translation": "место",
+        "emoji": "💺"
+      }
+    ],
+    "startNode": "t1",
+    "nodes": {
+      "t1": {
+        "speaker": "npc",
+        "speakerLabel": "乘务员 · Сотрудница вокзала",
+        "hanzi": "你好！请问需要帮助吗？",
+        "pinyin": "Nǐ hǎo! Qǐngwèn xūyào bāngzhù ma?",
+        "translation": "Здравствуйте! Подскажите, вам нужна помощь?",
+        "choices": [
+          {
+            "hanzi": "你好！请问去北京的火车在哪个站台？",
+            "pinyin": "Nǐ hǎo! Qǐngwèn qù Běijīng de huǒchē zài nǎge zhàntái?",
+            "translation": "Здравствуйте! Подскажите, на какой платформе поезд до Пекина?",
+            "next": "t2_platform"
+          },
+          {
+            "hanzi": "请问，候车室和检票口在哪儿？",
+            "pinyin": "Qǐngwèn, hòuchēshì hé jiǎnpiàokǒu zài nǎr?",
+            "translation": "Подскажите, где зал ожидания и турникеты?",
+            "next": "t2_hall"
+          },
+          {
+            "hanzi": "我想买五件白衬衫。",
+            "pinyin": "Wǒ xiǎng mǎi wǔ jiàn bái chènshān.",
+            "translation": "Я хочу купить пять белых рубашек.",
+            "wrongReply": {
+              "hanzi": "这里不是服装商店，是火车站呀！",
+              "pinyin": "Zhèlǐ bú shì fúzhuāng shāngdiàn, shì huǒchēzhàn ya!",
+              "translation": "Это не магазин одежды, а вокзал! Выберите вопрос про поезд."
+            }
+          }
+        ]
+      },
+      "t2_platform": {
+        "speaker": "npc",
+        "speakerLabel": "乘务员 · Сотрудница вокзала",
+        "hanzi": "G318次列车在3站台，请从那边的检票口进去。",
+        "pinyin": "G318 cì lièchē zài sān zhàntái, qǐng cóng nàbiān de jiǎnpiàokǒu jìnqù.",
+        "translation": "Поезд G318 на 3-й платформе, проходите через вон те турникеты.",
+        "choices": [
+          {
+            "hanzi": "几点发车？",
+            "pinyin": "Jǐ diǎn fāchē?",
+            "translation": "Во сколько отправление?",
+            "next": "t3_time"
+          },
+          {
+            "hanzi": "好的，我的车票在这儿，请问几点发车？",
+            "pinyin": "Hǎo de, wǒ de chēpiào zài zhèr, qǐngwèn jǐ diǎn fāchē?",
+            "translation": "Хорошо, мой билет здесь, подскажите, во сколько отправление?",
+            "next": "t3_time"
+          }
+        ]
+      },
+      "t2_hall": {
+        "speaker": "npc",
+        "speakerLabel": "乘务员 · Сотрудница вокзала",
+        "hanzi": "过了安检就是候车室。去北京的列车在3站台。",
+        "pinyin": "Guò le ānjiǎn jiù shì hòuchēshì. Qù Běijīng de lièchē zài sān zhàntái.",
+        "translation": "Сразу после досмотра — зал ожидания. Поезд до Пекина на 3-й платформе.",
+        "choices": [
+          {
+            "hanzi": "几点发车？",
+            "pinyin": "Jǐ diǎn fāchē?",
+            "translation": "Во сколько отправление?",
+            "next": "t3_time"
+          }
+        ]
+      },
+      "t3_time": {
+        "speaker": "npc",
+        "speakerLabel": "乘务员 · Сотрудница вокзала",
+        "hanzi": "10点20分。现在正在检票，请拿好行李和车票。",
+        "pinyin": "Shí diǎn èrshí fēn. Xiànzài zhèngzài jiǎnpiào, qǐng náhǎo xíngli hé chēpiào.",
+        "translation": "В 10:20. Сейчас уже идёт посадка, держите наготове багаж и билет.",
+        "choices": [
+          {
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "translation": "Спасибо!",
+            "next": "t4_end"
+          },
+          {
+            "hanzi": "太好了，谢谢您的帮助！",
+            "pinyin": "Tài hǎo le, xièxie nín de bāngzhù!",
+            "translation": "Отлично, спасибо Вам за помощь!",
+            "next": "t4_end"
+          }
+        ]
+      },
+      "t4_end": {
+        "speaker": "npc",
+        "speakerLabel": "乘务员 · Сотрудница вокзала",
+        "hanzi": "不客气！祝你一路平安！",
+        "pinyin": "Bú kèqi! Zhù nǐ yílù píng'ān!",
+        "translation": "Не за что! Счастливого пути!",
+        "isEnd": true
+      }
+    }
+  },
+  {
+    "id": "sc_salon",
+    "title": "去理发店 — В парикмахерской",
+    "subtitle": "Обсуждаем стрижку, длину и уход за волосами",
+    "image": "./scenes/salon.jpg",
+    "fallbackGradient": "linear-gradient(155deg, #9d174d 0%, #be185d 48%, #4c0519 100%)",
+    "accent": "#be185d",
+    "emoji": "💇",
+    "npcName": "理发师 · Парикмахер",
+    "playerName": "Вы (你)",
+    "vocab": [
+      {
+        "hanzi": "理发师",
+        "pinyin": "lǐfàshī",
+        "translation": "парикмахер",
+        "emoji": "💇"
+      },
+      {
+        "hanzi": "理发椅",
+        "pinyin": "lǐfàyǐ",
+        "translation": "кресло",
+        "emoji": "🪑"
+      },
+      {
+        "hanzi": "围布",
+        "pinyin": "wéibù",
+        "translation": "накидка",
+        "emoji": "🧣"
+      },
+      {
+        "hanzi": "剪刀",
+        "pinyin": "jiǎndāo",
+        "translation": "ножницы",
+        "emoji": "✂️"
+      },
+      {
+        "hanzi": "梳子",
+        "pinyin": "shūzi",
+        "translation": "расчёска",
+        "emoji": "🪮"
+      },
+      {
+        "hanzi": "吹风机",
+        "pinyin": "chuīfēngjī",
+        "translation": "фен",
+        "emoji": "💨"
+      },
+      {
+        "hanzi": "发型",
+        "pinyin": "fàxíng",
+        "translation": "причёска",
+        "emoji": "💁"
+      },
+      {
+        "hanzi": "洗发水",
+        "pinyin": "xǐfàshuǐ",
+        "translation": "шампунь",
+        "emoji": "🧴"
+      },
+      {
+        "hanzi": "护发素",
+        "pinyin": "hùfàsù",
+        "translation": "бальзам",
+        "emoji": "🧴"
+      }
+    ],
+    "startNode": "h1",
+    "nodes": {
+      "h1": {
+        "speaker": "npc",
+        "speakerLabel": "理发师 · Парикмахер",
+        "hanzi": "欢迎光临！请坐理发椅。你今天想做什么？",
+        "pinyin": "Huānyíng guānglín! Qǐng zuò lǐfàyǐ. Nǐ jīntiān xiǎng zuò shénme?",
+        "translation": "Добро пожаловать! Присаживайтесь в кресло. Что вы сегодня хотите сделать?",
+        "choices": [
+          {
+            "hanzi": "你好！我想理发。",
+            "pinyin": "Nǐ hǎo! Wǒ xiǎng lǐfà.",
+            "translation": "Здравствуйте! Я хочу подстричься.",
+            "next": "h2_style"
+          },
+          {
+            "hanzi": "你好！我想洗头，再换一个新发型。",
+            "pinyin": "Nǐ hǎo! Wǒ xiǎng xǐtóu, zài huàn yí gè xīn fàxíng.",
+            "translation": "Здравствуйте! Я хочу помыть голову и сделать новую причёску.",
+            "next": "h2_style"
+          },
+          {
+            "hanzi": "请给我八张纸。",
+            "pinyin": "Qǐng gěi wǒ bā zhāng zhǐ.",
+            "translation": "Дайте мне, пожалуйста, восемь листов бумаги.",
+            "wrongReply": {
+              "hanzi": "哈哈，这儿有剪刀和梳子，可没有卖纸的哦！",
+              "pinyin": "Hāhā, zhèr yǒu jiǎndāo hé shūzi, kě méiyǒu mài zhǐ de o!",
+              "translation": "Ха-ха, тут есть ножницы и расчёски, но бумагу мы не продаём!"
+            }
+          }
+        ]
+      },
+      "h2_style": {
+        "speaker": "npc",
+        "speakerLabel": "理发师 · Парикмахер",
+        "hanzi": "你想要什么发型？可以看看这本画报。",
+        "pinyin": "Nǐ xiǎng yào shénme fàxíng? Kěyǐ kànkan zhè běn huàbào.",
+        "translation": "Какую причёску вы хотите? Можете посмотреть этот каталог.",
+        "choices": [
+          {
+            "hanzi": "我想剪短一点儿，再打薄一些。",
+            "pinyin": "Wǒ xiǎng jiǎn duǎn yìdiǎnr, zài dǎbáo yìxiē.",
+            "translation": "Я хочу сделать покороче и немного проредить.",
+            "next": "h3_wash"
+          },
+          {
+            "hanzi": "不用剪太短，稍微修一下儿就好。",
+            "pinyin": "Búyòng jiǎn tài duǎn, shāowēi xiū yíxiàr jiù hǎo.",
+            "translation": "Не надо слишком коротко, просто слегка подровняйте.",
+            "next": "h3_wash"
+          }
+        ]
+      },
+      "h3_wash": {
+        "speaker": "npc",
+        "speakerLabel": "理发师 · Парикмахер",
+        "hanzi": "好的。还需要洗头吗？我们有很好的洗发水和护发素。",
+        "pinyin": "Hǎo de. Hái xūyào xǐtóu ma? Wǒmen yǒu hěn hǎo de xǐfàshuǐ hé hùfàsù.",
+        "translation": "Хорошо. Нужно помыть голову? У нас отличные шампунь и бальзам.",
+        "choices": [
+          {
+            "hanzi": "需要。",
+            "pinyin": "Xūyào.",
+            "translation": "Да, нужно.",
+            "next": "h4_end"
+          },
+          {
+            "hanzi": "需要，再用吹风机吹干。",
+            "pinyin": "Xūyào, zài yòng chuīfēngjī chuīgān.",
+            "translation": "Да, и потом высушить феном.",
+            "next": "h4_end"
+          },
+          {
+            "hanzi": "不需要，直接剪吧。",
+            "pinyin": "Bù xūyào, zhíjiē jiǎn ba.",
+            "translation": "Не нужно, давайте сразу стричь.",
+            "next": "h4_end"
+          }
+        ]
+      },
+      "h4_end": {
+        "speaker": "npc",
+        "speakerLabel": "理发师 · Парикмахер",
+        "hanzi": "好的，请稍等，我马上帮你围上围布开始！",
+        "pinyin": "Hǎo de, qǐng shāoděng, wǒ mǎshàng bāng nǐ wéishàng wéibù kāishǐ!",
+        "translation": "Хорошо, пожалуйста, немного подождите — сейчас накину накидку и начнём!",
+        "isEnd": true
+      }
+    }
   },
   {
     "id": "sc_library",
     "title": "在图书馆 — В библиотеке",
-    "subtitle": "Знакомство и разговор про книги и учёбу",
-    "themeColor": "#9a3412",
+    "subtitle": "Разговор с одногруппником про учёбу и книги",
+    "image": "./scenes/library.jpg",
+    "fallbackGradient": "linear-gradient(155deg, #9a3412 0%, #c2410c 48%, #431407 100%)",
+    "accent": "#c2410c",
     "emoji": "📚",
+    "npcName": "Ли Мин (李明) · Одногруппник",
+    "playerName": "Вы (你)",
     "vocab": [
       {
         "hanzi": "图书馆",
@@ -188,57 +758,68 @@
         "emoji": "🤝"
       }
     ],
-    "dialogue": [
-      {
-        "role": "npc",
-        "speaker": "王老师 / Одногруппник",
-        "hanzi": "你好！你去哪儿？",
-        "pinyin": "Nǐ hǎo! Nǐ qù nǎr?",
-        "translation": "Привет! Куда ты идёшь?"
-      },
-      {
-        "role": "user",
-        "speaker": "Вы",
-        "prompt": "Ответьте, что идёте в библиотеку взять словарь.",
-        "hanzi": "我去图书馆借一本汉语词典。",
-        "pinyin": "Wǒ qù túshūguǎn jiè yì běn Hànyǔ cídiǎn.",
-        "translation": "Я иду в библиотеку взять словарь китайского языка.",
-        "distractors": [
+    "startNode": "l1",
+    "nodes": {
+      "l1": {
+        "speaker": "npc",
+        "speakerLabel": "Ли Мин (李明) · Одногруппник",
+        "hanzi": "你好！好久不见！你来图书馆借什么书？",
+        "pinyin": "Nǐ hǎo! Hǎojiǔ bújiàn! Nǐ lái túshūguǎn jiè shénme shū?",
+        "translation": "Привет! Давно не виделись! Какую книгу ты пришёл(ла) взять в библиотеке?",
+        "choices": [
           {
-            "hanzi": "我在商店买五件衬衫。",
-            "pinyin": "Wǒ zài shāngdiàn mǎi wǔ jiàn chènshān."
+            "hanzi": "我想借一本汉语词典。",
+            "pinyin": "Wǒ xiǎng jiè yì běn Hànyǔ cídiǎn.",
+            "translation": "Я хочу взять словарь китайского языка.",
+            "next": "l2_study"
           },
           {
-            "hanzi": "我家有四口人。",
-            "pinyin": "Wǒ jiā yǒu sì kǒu rén."
+            "hanzi": "我想看英文杂志，顺便复习语法。",
+            "pinyin": "Wǒ xiǎng kàn Yīngwén zázhì, shùnbiàn fùxí yǔfǎ.",
+            "translation": "Я хочу почитать английский журнал и заодно повторить грамматику.",
+            "next": "l2_study"
+          },
+          {
+            "hanzi": "我想买感冒药。",
+            "pinyin": "Wǒ xiǎng mǎi gǎnmào yào.",
+            "translation": "Я хочу купить лекарство от простуды.",
+            "wrongReply": {
+              "hanzi": "哈哈，图书馆可没有药，这儿只有书和杂志！",
+              "pinyin": "Hāhā, túshūguǎn kě méiyǒu yào, zhèr zhǐ yǒu shū hé zázhì!",
+              "translation": "Ха-ха, в библиотеке лекарств нет — здесь только книги и журналы!"
+            }
           }
         ]
       },
-      {
-        "role": "npc",
-        "speaker": "Одногруппник",
-        "hanzi": "你常去阅览室看书吗？",
-        "pinyin": "Nǐ cháng qù yuèlǎnshì kànshū ma?",
-        "translation": "Ты часто ходишь читать в читальный зал?"
-      },
-      {
-        "role": "user",
-        "speaker": "Вы",
-        "prompt": "Скажите, что часто ходите туда, а вечером занимаетесь в общежитии.",
-        "hanzi": "我常去那儿，晚上我在宿舍学习。",
-        "pinyin": "Wǒ cháng qù nàr, wǎnshang wǒ zài sùshè xuéxí.",
-        "translation": "Я часто хожу туда, а вечером занимаюсь в общежитии.",
-        "distractors": [
+      "l2_study": {
+        "speaker": "npc",
+        "speakerLabel": "Ли Мин (李明) · Одногруппник",
+        "hanzi": "你常去阅览室看书吗？晚上在哪儿学习？",
+        "pinyin": "Nǐ cháng qù yuèlǎnshì kànshū ma? Wǎnshang zài nǎr xuéxí?",
+        "translation": "Ты часто ходишь читать в читальный зал? Где занимаешься вечером?",
+        "choices": [
           {
-            "hanzi": "这张票不是我的。",
-            "pinyin": "Zhè zhāng piào bú shì wǒ de."
+            "hanzi": "我常去那儿，晚上我在宿舍学习。",
+            "pinyin": "Wǒ cháng qù nàr, wǎnshang wǒ zài sùshè xuéxí.",
+            "translation": "Я часто хожу туда, а вечером занимаюсь в общежитии.",
+            "next": "l3_end"
           },
           {
-            "hanzi": "爸爸是工程师。",
-            "pinyin": "Bàba shì gōngchéngshī."
+            "hanzi": "我晚上在宿舍复习生词，我们互相帮助吧！",
+            "pinyin": "Wǒ wǎnshang zài sùshè fùxí shēngcí, wǒmen hùxiāng bāngzhù ba!",
+            "translation": "Вечером я повторяю новые слова в общежитии, давай помогать друг другу!",
+            "next": "l3_end"
           }
         ]
+      },
+      "l3_end": {
+        "speaker": "npc",
+        "speakerLabel": "Ли Мин (李明) · Одногруппник",
+        "hanzi": "太好了！我们互相学习，互相帮助！一会儿见！",
+        "pinyin": "Tài hǎo le! Wǒmen hùxiāng xuéxí, hùxiāng bāngzhù! Yíhuìr jiàn!",
+        "translation": "Отлично! Будем учиться вместе и помогать друг другу! До скорого!",
+        "isEnd": true
       }
-    ]
+    }
   }
 ]

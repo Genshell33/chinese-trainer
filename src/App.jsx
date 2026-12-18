@@ -1,9 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  AlertCircle,
   BookOpen,
   CalendarCheck,
+  Cloud,
+  CloudUpload,
   Gamepad2,
   GraduationCap,
+  HardDrive,
   Layers,
   LogOut,
   MessageSquare,
@@ -17,6 +21,7 @@ import baseExercises from './data/exercises.json';
 import baseScenes from './data/scenes.json';
 import {
   getActiveSession,
+  isCloudEnabled,
   loadUserState,
   logoutAccount,
   saveUserState
@@ -46,32 +51,44 @@ export default function App() {
   const [session, setSession] = useState(null);
   const [userState, setUserState] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [syncStatus, setSyncStatus] = useState('idle'); // idle | saving | saved | error
   const [tab, setTab] = useState('plan');
   const [selectedWritingWord, setSelectedWritingWord] = useState(null);
 
   useEffect(() => {
     (async () => {
-      const active = await getActiveSession();
-      if (active) {
-        setSession(active);
-        const st = await loadUserState(active);
-        setUserState(st);
+      try {
+        const active = await getActiveSession();
+        if (active) {
+          setSession(active);
+          const st = await loadUserState(active);
+          setUserState(st);
+        }
+      } catch (err) {
+        setLoadError(err.message || 'Ошибка загрузки профиля');
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     })();
   }, []);
 
   async function handleAuth(newSession) {
+    setLoadError('');
     setSession(newSession);
     const st = await loadUserState(newSession);
     setUserState(st);
+    setSyncStatus('saved');
     setTab('plan');
   }
 
   function updateState(updater) {
     setUserState((prev) => {
       const next = typeof updater === 'function' ? updater(prev) : updater;
-      saveUserState(session, next);
+      setSyncStatus('saving');
+      saveUserState(session, next).then((res) => {
+        setSyncStatus(res?.ok ? 'saved' : 'error');
+      });
       return next;
     });
   }
@@ -118,6 +135,7 @@ export default function App() {
     await logoutAccount();
     setSession(null);
     setUserState(null);
+    setSyncStatus('idle');
   }
 
   if (loading) {
@@ -125,7 +143,12 @@ export default function App() {
   }
 
   if (!session || !userState) {
-    return <AuthScreen onAuth={handleAuth} />;
+    return (
+      <>
+        {loadError && <div className="global-error-bar">{loadError}</div>}
+        <AuthScreen onAuth={handleAuth} />
+      </>
+    );
   }
 
   return (
@@ -152,6 +175,38 @@ export default function App() {
         </nav>
 
         <div className="topbar-right">
+          <span
+            className={`sync-pill ${isCloudEnabled ? 'cloud' : 'local'} ${syncStatus === 'error' ? 'err' : ''}`}
+            title={
+              !isCloudEnabled
+                ? 'Локальное хранение (в этом браузере)'
+                : syncStatus === 'saving'
+                  ? 'Сохранение в Supabase...'
+                  : syncStatus === 'error'
+                    ? 'Ошибка сохранения в Supabase'
+                    : 'Синхронизировано с облаком Supabase'
+            }
+          >
+            {!isCloudEnabled ? (
+              <HardDrive size={13} />
+            ) : syncStatus === 'saving' ? (
+              <CloudUpload size={13} />
+            ) : syncStatus === 'error' ? (
+              <AlertCircle size={13} />
+            ) : (
+              <Cloud size={13} />
+            )}
+            <span className="sync-txt">
+              {!isCloudEnabled
+                ? 'Локально'
+                : syncStatus === 'saving'
+                  ? 'Сохр...'
+                  : syncStatus === 'error'
+                    ? 'Ошибка'
+                    : 'Облако'}
+            </span>
+          </span>
+
           <span className="user-pill">{userState.username}</span>
           <button className="btn btn-ghost btn-sm" onClick={handleLogout} title="Выйти">
             <LogOut size={16} />

@@ -32,15 +32,15 @@ export default function AuthScreen({ onAuth }) {
           <div className="brand-seal">汉</div>
           <div>
             <h1>HanziLab</h1>
-            <p>Тренажёр китайского языка · Кондрашевский 1–16+</p>
+            <p>Интерактивный тренажёр китайского языка</p>
           </div>
         </div>
 
         <div className="mode-badge">
           {isCloudEnabled ? (
-            <><Cloud size={15} /> Облачная база Supabase подключена</>
+            <><Cloud size={15} /> Облачная синхронизация активна</>
           ) : (
-            <><HardDrive size={15} /> Локальный режим (браузер) · готово к подключению Supabase</>
+            <><HardDrive size={15} /> Локальное хранение в браузере</>
           )}
         </div>
 
@@ -68,7 +68,7 @@ export default function AuthScreen({ onAuth }) {
               type="text"
               value={login}
               onChange={(e) => setLogin(e.target.value)}
-              placeholder="например, maksim"
+              placeholder="введите логин"
               required
             />
           </label>
@@ -90,7 +90,7 @@ export default function AuthScreen({ onAuth }) {
 
         <div className="auth-hint">
           <BookOpen size={15} />
-          <span>Внутри уже загружены все 11 разделов словаря, прописи Hanzi Writer, грамматика с пар, диалог «В аптеке» и планировщик.</span>
+          <span>Тематический словарь, карточки с повторением по статусам, прописи черт, грамматика, диалоги и планировщик.</span>
         </div>
       </div>
     </div>

@@ -180,6 +180,7 @@ export default function App() {
         {tab === 'writing' && (
           <WritingView
             words={allWords}
+            sections={sections}
             selectedWord={selectedWritingWord}
             onSelectWord={setSelectedWritingWord}
           />

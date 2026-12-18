@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, Upload } from 'lucide-react';
 
-const AI_PROMPT_TEMPLATE = `Сформируй JSON-массив новых китайских слов для импорта в мой тренажёр HanziLab.
+const AI_PROMPT_TEMPLATE = `Сформируй JSON-массив новых китайских слов для импорта в тренажёр HanziLab.
 Формат каждого объекта:
 {
   "hanzi": "图书馆",
@@ -10,10 +10,9 @@ const AI_PROMPT_TEMPLATE = `Сформируй JSON-массив новых ки
   "sectionId": 7,
   "example": "我常去图书馆借书。",
   "measureWord": "个",
-  "isExtra": false,
   "emoji": "📚"
 }
-Верни только чистый JSON-массив без пояснений. Вот мои новые слова с пары:`;
+Верни только чистый JSON-массив без пояснений. Вот список новых слов:`;
 
 const EXAMPLE_JSON = `[
   {
@@ -23,7 +22,6 @@ const EXAMPLE_JSON = `[
     "sectionId": 8,
     "example": "我坐地铁去大学。",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🚇"
   }
 ]`;
@@ -47,7 +45,6 @@ export default function ImportJsonView({ customWords, onImportWords }) {
           translation: String(item.translation).trim(),
           example: String(item.example || '').trim(),
           measureWord: String(item.measureWord || '').trim(),
-          isExtra: Boolean(item.isExtra),
           emoji: item.emoji || '🀄'
         }));
 
@@ -56,7 +53,7 @@ export default function ImportJsonView({ customWords, onImportWords }) {
         return;
       }
       onImportWords(valid);
-      setStatus(`Успешно добавлено слов: ${valid.length}! Они уже появились в словаре, карточках и прописях.`);
+      setStatus(`Добавлено слов: ${valid.length}! Все новые слова автоматически получили статус «Не помню» и готовы к повторению.`);
     } catch (err) {
       setStatus('Ошибка JSON: ' + err.message);
     }
@@ -82,7 +79,7 @@ export default function ImportJsonView({ customWords, onImportWords }) {
         <div className="card-header-row">
           <div>
             <h2>Импорт новых слов через JSON</h2>
-            <p className="muted-sm">После пары скиньте новые иероглифы ИИ, вставьте JSON ниже — и слова сразу попадут в базу.</p>
+            <p className="muted-sm">Подготовьте JSON вручную или через ИИ и загрузите ниже — слова сразу попадут в словарь, карусель «Не помню» и прописи.</p>
           </div>
           <button className="btn btn-outline btn-sm" onClick={copyPrompt}>
             {copied ? <><Check size={14} /> Скопировано</> : <><Copy size={14} /> Промпт для ИИ</>}
@@ -90,7 +87,7 @@ export default function ImportJsonView({ customWords, onImportWords }) {
         </div>
 
         <label className="upload-row">
-          <Upload size={16} /> Загрузить .json файл с диска
+          <Upload size={16} /> Загрузить .json файл с устройства
           <input type="file" accept=".json,application/json" onChange={handleFileUpload} hidden />
         </label>
 

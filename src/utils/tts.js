@@ -22,3 +22,16 @@ export function extractChineseChars(str) {
   const matches = str.match(/[\u4e00-\u9fff]/g);
   return matches ? Array.from(new Set(matches)) : [];
 }
+
+export function getWordStatusKey(progress, wordId) {
+  const level = progress?.[wordId]?.level ?? 0;
+  if (level >= 2) return 'known';
+  if (level === 1) return 'unsure';
+  return 'unknown';
+}
+
+export const STATUS_META = {
+  unknown: { label: 'Не помню', level: 0, className: 'st-unknown' },
+  unsure: { label: 'Сомневаюсь', level: 1, className: 'st-unsure' },
+  known: { label: 'Знаю уверенно', level: 3, className: 'st-known' }
+};

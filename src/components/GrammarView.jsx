@@ -5,15 +5,12 @@ import { speakChinese } from '../utils/tts';
 export default function GrammarView({ exercises, grammarRules }) {
   const [subTab, setSubTab] = useState('placement'); // placement | measure | cloze | rules
 
-  // Placement state
   const [pIdx, setPIdx] = useState(0);
   const [pPicked, setPPicked] = useState(null);
 
-  // Measure words state
   const [mIdx, setMIdx] = useState(0);
   const [mPicked, setMPicked] = useState(null);
 
-  // Cloze text state
   const cloze = exercises.clozeTexts[0];
   const [activeBlank, setActiveBlank] = useState(0);
   const [blankAnswers, setBlankAnswers] = useState({});
@@ -25,7 +22,6 @@ export default function GrammarView({ exercises, grammarRules }) {
   function handleClozeWordClick(word, bankIndex) {
     setBlankAnswers((prev) => ({ ...prev, [activeBlank]: { word, bankIndex } }));
     setClozeChecked(false);
-    // Jump to next empty blank
     const totalBlanks = cloze.segments.filter((s) => s.blank !== undefined).length;
     for (let offset = 1; offset <= totalBlanks; offset++) {
       const candidate = (activeBlank + offset) % totalBlanks;
@@ -51,7 +47,7 @@ export default function GrammarView({ exercises, grammarRules }) {
           3. Текст с пропусками
         </button>
         <button className={subTab === 'rules' ? 'active' : ''} onClick={() => setSubTab('rules')}>
-          <BookMarked size={14} /> Справочник А5
+          <BookMarked size={14} /> Справочник
         </button>
       </div>
 
@@ -100,7 +96,7 @@ export default function GrammarView({ exercises, grammarRules }) {
           )}
 
           {pPicked !== null && (
-            <div className={`feedback-box ${pPicked === placementItem.correctIndex ? 'ok' : 'bad'}`}>
+            <div className={`feedback-box ${pPicked === placementItem.correctIndex ? 'ok' : 'bad'}`} style={{ marginTop: 12 }}>
               <strong>{pPicked === placementItem.correctIndex ? 'Верно!' : 'Не совсем.'}</strong>{' '}
               {placementItem.explanation}
             </div>

@@ -1,17 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import { PenTool, Search, Volume2 } from 'lucide-react';
-import { speakChinese } from '../utils/tts';
+import { getWordStatusKey, speakChinese, STATUS_META } from '../utils/tts';
 
 export default function DictionaryView({ words, sections, progress, onPracticeWord }) {
   const [sectionId, setSectionId] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
   const [query, setQuery] = useState('');
-  const [onlyExtra, setOnlyExtra] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return words.filter((w) => {
       if (sectionId !== 'all' && w.sectionId !== Number(sectionId)) return false;
-      if (onlyExtra && !w.isExtra) return false;
+      if (statusFilter !== 'all' && getWordStatusKey(progress, w.id) !== statusFilter) return false;
       if (!q) return true;
       return (
         w.hanzi.includes(q) ||
@@ -19,16 +19,16 @@ export default function DictionaryView({ words, sections, progress, onPracticeWo
         w.translation.toLowerCase().includes(q)
       );
     });
-  }, [words, sectionId, query, onlyExtra]);
+  }, [words, sectionId, statusFilter, query, progress]);
 
   return (
     <div className="page-stack">
       <section className="card">
         <div className="filter-bar">
           <div className="search-box">
-            <Search size={16} />
+            <Search size={16} className="shrink-0" />
             <input
-              placeholder="Поиск: иероглиф, пиньинь или перевод..."
+              placeholder="Поиск: иероглиф, пиньинь, перевод..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -39,16 +39,19 @@ export default function DictionaryView({ words, sections, progress, onPracticeWo
               <option key={s.id} value={s.id}>{s.emoji} {s.id}. {s.title}</option>
             ))}
           </select>
-          <label className="inline-check">
-            <input type="checkbox" checked={onlyExtra} onChange={(e) => setOnlyExtra(e.target.checked)} />
-            Только доп. (@)
-          </label>
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+            <option value="all">Все статусы</option>
+            <option value="unknown">Не помню</option>
+            <option value="unsure">Сомневаюсь</option>
+            <option value="known">Знаю уверенно</option>
+          </select>
         </div>
       </section>
 
       <div className="dict-grid">
         {filtered.map((w) => {
-          const level = progress[w.id]?.level || 0;
+          const stKey = getWordStatusKey(progress, w.id);
+          const meta = STATUS_META[stKey];
           return (
             <div key={w.id} className="word-card">
               <div className="word-top">
@@ -56,12 +59,11 @@ export default function DictionaryView({ words, sections, progress, onPracticeWo
                 <div className="word-main">
                   <div className="word-hanzi-row">
                     <span className="hanzi-lg">{w.hanzi}</span>
-                    {w.isExtra && <span className="tag-at" title="Вне базового учебника">@</span>}
                     {w.measureWord && <span className="tag-mw">сч. {w.measureWord}</span>}
                   </div>
                   <div className="pinyin-txt">{w.pinyin}</div>
                 </div>
-                <span className={`mastery-dot lv-${level}`} title={`Уровень: ${level}/3`} />
+                <span className={`status-pill ${meta.className}`}>{meta.label}</span>
               </div>
 
               <div className="word-tr">{w.translation}</div>

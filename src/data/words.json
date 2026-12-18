@@ -7,7 +7,6 @@
     "translation": "ты",
     "example": "你好！(Привет!)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👉"
   },
   {
@@ -18,7 +17,6 @@
     "translation": "Вы (вежл.)",
     "example": "您好！(Здравствуйте!)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🙏"
   },
   {
@@ -29,7 +27,6 @@
     "translation": "я",
     "example": "我是学生。(Я студент.)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🙋"
   },
   {
@@ -40,7 +37,6 @@
     "translation": "он",
     "example": "他是我朋友。(Он мой друг.)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👨"
   },
   {
@@ -51,7 +47,6 @@
     "translation": "она",
     "example": "她是我妹妹。(Она моя младшая сестра.)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👩"
   },
   {
@@ -62,7 +57,6 @@
     "translation": "суффикс мн. числа (люди)",
     "example": "我们 (мы), 你们 (вы), 他们 (они)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👥"
   },
   {
@@ -73,7 +67,6 @@
     "translation": "кто?",
     "example": "他是谁？(Кто он?)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "❓"
   },
   {
@@ -84,7 +77,6 @@
     "translation": "что, какой?",
     "example": "这是什么书？(Что это за книга?)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "❔"
   },
   {
@@ -95,7 +87,6 @@
     "translation": "который, какой?",
     "example": "你是哪国人？(Из какой ты страны?)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🧭"
   },
   {
@@ -106,7 +97,6 @@
     "translation": "это",
     "example": "这本书 (эта книга)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👇"
   },
   {
@@ -117,7 +107,6 @@
     "translation": "то",
     "example": "那个人 (тот человек)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👉"
   },
   {
@@ -128,7 +117,6 @@
     "translation": "где, куда?",
     "example": "你去哪儿？(Куда ты идёшь?)",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📍"
   },
   {
@@ -139,7 +127,6 @@
     "translation": "здесь",
     "example": "你的本子在我这儿。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📌"
   },
   {
@@ -150,7 +137,6 @@
     "translation": "там",
     "example": "我常去那儿看书。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🗺️"
   },
   {
@@ -161,7 +147,6 @@
     "translation": "притяжательная/определительная частица",
     "example": "我的书; 我是坐车来的",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔗"
   },
   {
@@ -172,7 +157,6 @@
     "translation": "вопросительная частица",
     "example": "你忙吗？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "❓"
   },
   {
@@ -183,7 +167,6 @@
     "translation": "переспрос «а...?»; «где...?»",
     "example": "我很好，你呢？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "💬"
   },
   {
@@ -194,7 +177,6 @@
     "translation": "частица завершённости",
     "example": "我买了一本书。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "✅"
   },
   {
@@ -205,7 +187,6 @@
     "translation": "восклицательная смягчающая частица",
     "example": "好啊！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "❗"
   },
   {
@@ -216,7 +197,6 @@
     "translation": "не, нет (наст./буд., прил., 是)",
     "example": "我不喝茶。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🚫"
   },
   {
@@ -227,7 +207,6 @@
     "translation": "не (отрицание 有 и прошлого)",
     "example": "我没有车。/ 我没去。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "❌"
   },
   {
@@ -238,7 +217,6 @@
     "translation": "очень (связка перед прил.)",
     "example": "他很忙。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📈"
   },
   {
@@ -249,7 +227,6 @@
     "translation": "слишком, чрезмерно",
     "example": "太好了！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔥"
   },
   {
@@ -260,7 +237,6 @@
     "translation": "тоже, также",
     "example": "我也是学生。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "➕"
   },
   {
@@ -271,7 +247,6 @@
     "translation": "все, всё",
     "example": "我们都学习汉语。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🌐"
   },
   {
@@ -282,7 +257,6 @@
     "translation": "ещё, всё ещё (гл. huán — возвращать)",
     "example": "我还想喝茶。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔁"
   },
   {
@@ -293,7 +267,6 @@
     "translation": "часто",
     "example": "我常去图书馆。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔄"
   },
   {
@@ -304,7 +277,6 @@
     "translation": "сначала, сперва",
     "example": "你先看。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "1️⃣"
   },
   {
@@ -315,7 +287,6 @@
     "translation": "взаимно, друг друга",
     "example": "我们互相帮助。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🤝"
   },
   {
@@ -326,7 +297,6 @@
     "translation": "разок, ненадолго",
     "example": "我介绍一下儿。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "⏱️"
   },
   {
@@ -337,7 +307,6 @@
     "translation": "и (только существительные)",
     "example": "爸爸和妈妈",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "➕"
   },
   {
@@ -348,7 +317,6 @@
     "translation": "в, на (место действия)",
     "example": "我在宿舍学习。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📍"
   },
   {
@@ -359,7 +327,6 @@
     "translation": "из, от, с",
     "example": "我从北京来。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🛫"
   },
   {
@@ -370,7 +337,6 @@
     "translation": "для, кому-то; давать",
     "example": "我给朋友写信。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🎁"
   },
   {
@@ -381,7 +347,6 @@
     "translation": "с помощью; пользоваться",
     "example": "我用笔写汉字。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🛠️"
   },
   {
@@ -392,7 +357,6 @@
     "translation": "универсальное сч. слово",
     "example": "一个人, 两个朋友",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📦"
   },
   {
@@ -403,7 +367,6 @@
     "translation": "сч. слово: члены семьи",
     "example": "我家有四口人。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👨‍👩‍👧"
   },
   {
@@ -414,7 +377,6 @@
     "translation": "сч. слово: книги, тетради, словари",
     "example": "两本书, 一本词典",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📘"
   },
   {
@@ -425,7 +387,6 @@
     "translation": "сч. слово: плоские предметы (билеты, бумага)",
     "example": "四张票, 一张纸",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📄"
   },
   {
@@ -436,7 +397,6 @@
     "translation": "сч. слово: верхняя одежда",
     "example": "一件白衬衫",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🧥"
   },
   {
@@ -447,7 +407,6 @@
     "translation": "сч. слово: юбки, брюки, длинное",
     "example": "一条裙子, 这条黑裤子",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👖"
   },
   {
@@ -458,7 +417,6 @@
     "translation": "сч. слово: спектакли, сеансы, матчи",
     "example": "这场京剧",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🎭"
   },
   {
@@ -469,7 +427,6 @@
     "translation": "этаж, слой",
     "example": "四层",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🏢"
   },
   {
@@ -480,7 +437,6 @@
     "translation": "номер (комнаты, телефона), число",
     "example": "四二三号",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "#️⃣"
   },
   {
@@ -491,7 +447,6 @@
     "translation": "ноль (0)",
     "example": "零",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "0️⃣"
   },
   {
@@ -502,7 +457,6 @@
     "translation": "один (в номерах yāo)",
     "example": "一本书",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "1️⃣"
   },
   {
@@ -513,7 +467,6 @@
     "translation": "два (при счёте и в номерах)",
     "example": "二加三得五",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "2️⃣"
   },
   {
@@ -524,7 +477,6 @@
     "translation": "три",
     "example": "三个学生",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "3️⃣"
   },
   {
@@ -535,7 +487,6 @@
     "translation": "четыре",
     "example": "四口人",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "4️⃣"
   },
   {
@@ -546,7 +497,6 @@
     "translation": "пять",
     "example": "五件衬衫",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "5️⃣"
   },
   {
@@ -557,7 +507,6 @@
     "translation": "шесть",
     "example": "六本书",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "6️⃣"
   },
   {
@@ -568,7 +517,6 @@
     "translation": "семь",
     "example": "七张票",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "7️⃣"
   },
   {
@@ -579,7 +527,6 @@
     "translation": "восемь",
     "example": "八张纸",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "8️⃣"
   },
   {
@@ -590,7 +537,6 @@
     "translation": "девять",
     "example": "九个朋友",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "9️⃣"
   },
   {
@@ -601,7 +547,6 @@
     "translation": "десять",
     "example": "十个系",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔟"
   },
   {
@@ -612,7 +557,6 @@
     "translation": "два (перед счётным словом)",
     "example": "两张票",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "✌️"
   },
   {
@@ -623,7 +567,6 @@
     "translation": "сто (100)",
     "example": "一百",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "💯"
   },
   {
@@ -634,7 +577,6 @@
     "translation": "сколько (до 10), несколько",
     "example": "你家有几口人？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔢"
   },
   {
@@ -645,7 +587,6 @@
     "translation": "сколько (обычно >10)",
     "example": "你们班有多少学生？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📊"
   },
   {
@@ -656,7 +597,6 @@
     "translation": "плюс",
     "example": "二加三得五",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "➕"
   },
   {
@@ -667,7 +607,6 @@
     "translation": "минус",
     "example": "五减二得三",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "➖"
   },
   {
@@ -678,7 +617,6 @@
     "translation": "равняется",
     "example": "二加三得五",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🟰"
   },
   {
@@ -689,7 +627,6 @@
     "translation": "быть, являться",
     "example": "我是大学生。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🟰"
   },
   {
@@ -700,7 +637,6 @@
     "translation": "иметь",
     "example": "我有词典。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🤲"
   },
   {
@@ -711,7 +647,6 @@
     "translation": "не иметь",
     "example": "我没有车。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🙅"
   },
   {
@@ -722,7 +657,6 @@
     "translation": "хотеть, думать, скучать",
     "example": "我想喝茶。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "💭"
   },
   {
@@ -733,7 +667,6 @@
     "translation": "любить",
     "example": "我爱学习汉语。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "❤️"
   },
   {
@@ -744,7 +677,6 @@
     "translation": "нравиться, любить",
     "example": "我喜欢看动画片。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👍"
   },
   {
@@ -755,7 +687,6 @@
     "translation": "делать",
     "example": "你做什么工作？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔨"
   },
   {
@@ -766,7 +697,6 @@
     "translation": "работать; работа",
     "example": "爸爸在银行工作。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "💼"
   },
   {
@@ -777,7 +707,6 @@
     "translation": "идти, ехать (туда)",
     "example": "我去商店买笔。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🚶"
   },
   {
@@ -788,7 +717,6 @@
     "translation": "приходить, приезжать (сюда)",
     "example": "我从北京来。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🏃"
   },
   {
@@ -799,7 +727,6 @@
     "translation": "входить",
     "example": "请进！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🚪"
   },
   {
@@ -810,7 +737,6 @@
     "translation": "жить, проживать",
     "example": "我住在宿舍。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🏠"
   },
   {
@@ -821,7 +747,6 @@
     "translation": "сидеть; ехать на транспорте",
     "example": "请坐！/ 坐车去",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🪑"
   },
   {
@@ -832,7 +757,6 @@
     "translation": "пить",
     "example": "我喝咖啡。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "☕"
   },
   {
@@ -843,7 +767,6 @@
     "translation": "курить",
     "example": "我不吸烟。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🚭"
   },
   {
@@ -854,7 +777,6 @@
     "translation": "надевать, носить (одежду)",
     "example": "我穿白衬衫。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👔"
   },
   {
@@ -865,7 +787,6 @@
     "translation": "покупать",
     "example": "妹妹想买大衣。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🛍️"
   },
   {
@@ -876,7 +797,6 @@
     "translation": "продавать",
     "example": "商店卖词典。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🏷️"
   },
   {
@@ -887,7 +807,6 @@
     "translation": "одалживать, брать в библиотеке",
     "example": "我去图书馆借书。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📚"
   },
   {
@@ -898,7 +817,6 @@
     "translation": "искать",
     "example": "我找王老师。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🔍"
   },
   {
@@ -909,7 +827,6 @@
     "translation": "носить фамилию",
     "example": "您贵姓？我姓王。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🪪"
   },
   {
@@ -920,7 +837,6 @@
     "translation": "звать, называться",
     "example": "你叫什么名字？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🗣️"
   },
   {
@@ -931,7 +847,6 @@
     "translation": "знакомиться, знать (кого-то)",
     "example": "认识你很高兴。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🤝"
   },
   {
@@ -942,7 +857,6 @@
     "translation": "знакомить, представлять",
     "example": "我介绍一下儿。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👋"
   },
   {
@@ -953,7 +867,6 @@
     "translation": "помогать",
     "example": "我们互相帮助。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🆘"
   },
   {
@@ -964,7 +877,6 @@
     "translation": "сообщать, говорить (кому-то)",
     "example": "请告诉我。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📢"
   },
   {
@@ -975,7 +887,6 @@
     "translation": "просить, приглашать, пожалуйста",
     "example": "请问，厕所在哪儿？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🙇"
   },
   {
@@ -986,7 +897,6 @@
     "translation": "приветствовать",
     "example": "欢迎来北京！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🎉"
   },
   {
@@ -997,7 +907,6 @@
     "translation": "благодарить, спасибо",
     "example": "谢谢你！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🙏"
   },
   {
@@ -1008,7 +917,6 @@
     "translation": "учиться, изучать",
     "example": "我学习汉语。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📖"
   },
   {
@@ -1019,7 +927,6 @@
     "translation": "учить, преподавать",
     "example": "老师教我们语法。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👨‍🏫"
   },
   {
@@ -1030,7 +937,6 @@
     "translation": "смотреть, читать",
     "example": "我看杂志。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👀"
   },
   {
@@ -1041,7 +947,6 @@
     "translation": "писать",
     "example": "我用笔写汉字。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "✍️"
   },
   {
@@ -1052,7 +957,6 @@
     "translation": "слушать",
     "example": "听老师说。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👂"
   },
   {
@@ -1063,7 +967,6 @@
     "translation": "говорить",
     "example": "我会说汉语。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "💬"
   },
   {
@@ -1074,7 +977,6 @@
     "translation": "спрашивать",
     "example": "我问老师。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "❓"
   },
   {
@@ -1085,7 +987,6 @@
     "translation": "читать (в читальном зале)",
     "example": "在阅览室阅览。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📰"
   },
   {
@@ -1096,7 +997,6 @@
     "translation": "хороший, хорошо",
     "example": "我的英语很好。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "⭐"
   },
   {
@@ -1107,7 +1007,6 @@
     "translation": "занятой",
     "example": "你忙吗？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "⏳"
   },
   {
@@ -1118,7 +1017,6 @@
     "translation": "новый, свежий",
     "example": "大学的学生城很新。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🆕"
   },
   {
@@ -1129,7 +1027,6 @@
     "translation": "старый (о предметах)",
     "example": "一本旧书",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📜"
   },
   {
@@ -1140,7 +1037,6 @@
     "translation": "большой, крупный",
     "example": "阅览室很大。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🐘"
   },
   {
@@ -1151,7 +1047,6 @@
     "translation": "много",
     "example": "书很多。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📚"
   },
   {
@@ -1162,7 +1057,6 @@
     "translation": "мало",
     "example": "人很少。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🤏"
   },
   {
@@ -1173,7 +1067,6 @@
     "translation": "правильный, верный",
     "example": "对！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "✅"
   },
   {
@@ -1184,7 +1077,6 @@
     "translation": "вежливый, скромный",
     "example": "不客气！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🎩"
   },
   {
@@ -1195,7 +1087,6 @@
     "translation": "светлый (цвет), мелкий",
     "example": "浅蓝色",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🎨"
   },
   {
@@ -1206,7 +1097,6 @@
     "translation": "старый (о людях), уважаемый",
     "example": "老朋友",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👴"
   },
   {
@@ -1217,7 +1107,6 @@
     "translation": "дорогой; уважаемый «Ваш»",
     "example": "您贵姓？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "💎"
   },
   {
@@ -1228,7 +1117,6 @@
     "translation": "внешний, иностранный",
     "example": "外语",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🌍"
   },
   {
@@ -1239,7 +1127,6 @@
     "translation": "семья, дом",
     "example": "我家有四口人。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🏡"
   },
   {
@@ -1250,7 +1137,6 @@
     "translation": "папа",
     "example": "爸爸是工程师。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👨"
   },
   {
@@ -1261,7 +1147,6 @@
     "translation": "мама",
     "example": "妈妈在银行工作。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👩"
   },
   {
@@ -1272,7 +1157,6 @@
     "translation": "старший брат",
     "example": "妈妈有哥哥。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👦"
   },
   {
@@ -1283,7 +1167,6 @@
     "translation": "младший брат",
     "example": "他弟弟想看日语书。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🧒"
   },
   {
@@ -1294,7 +1177,6 @@
     "translation": "старшая сестра",
     "example": "姐姐想买词典。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👧"
   },
   {
@@ -1305,7 +1187,6 @@
     "translation": "младшая сестра",
     "example": "我还有妹妹。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👧"
   },
   {
@@ -1316,7 +1197,6 @@
     "translation": "муж",
     "example": "她的丈夫",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🤵"
   },
   {
@@ -1327,7 +1207,6 @@
     "translation": "жена",
     "example": "他的妻子",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👰"
   },
   {
@@ -1338,7 +1217,6 @@
     "translation": "супруг(а), любимый человек",
     "example": "我的爱人",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "💑"
   },
   {
@@ -1349,7 +1227,6 @@
     "translation": "сын",
     "example": "一个儿子",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👦"
   },
   {
@@ -1360,7 +1237,6 @@
     "translation": "дочь",
     "example": "一个女儿",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👧"
   },
   {
@@ -1371,7 +1247,6 @@
     "translation": "ребёнок, дети",
     "example": "你有几个孩子？",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👶"
   },
   {
@@ -1382,7 +1257,6 @@
     "translation": "человек, люди",
     "example": "我不认识这个人。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🧍"
   },
   {
@@ -1393,7 +1267,6 @@
     "translation": "мужчина, мужской",
     "example": "八个男学生",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "♂️"
   },
   {
@@ -1404,7 +1277,6 @@
     "translation": "женщина, женский",
     "example": "八个女学生",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "♀️"
   },
   {
@@ -1415,7 +1287,6 @@
     "translation": "друг",
     "example": "好朋友",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🧑‍🤝‍🧑"
   },
   {
@@ -1426,7 +1297,6 @@
     "translation": "парень (молодой человек)",
     "example": "她的男朋友",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "💑"
   },
   {
@@ -1437,7 +1307,6 @@
     "translation": "девушка (возлюбленная)",
     "example": "我的女朋友",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "💕"
   },
   {
@@ -1448,7 +1317,6 @@
     "translation": "девушка (незамужняя)",
     "example": "那位姑娘",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👩"
   },
   {
@@ -1459,7 +1327,6 @@
     "translation": "господин",
     "example": "丁先生",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🎩"
   },
   {
@@ -1470,7 +1337,6 @@
     "translation": "госпожа (замужняя)",
     "example": "王太太",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👒"
   },
   {
@@ -1481,7 +1347,6 @@
     "translation": "дама, госпожа",
     "example": "李女士",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👜"
   },
   {
@@ -1492,7 +1357,6 @@
     "translation": "имя",
     "example": "你叫什么名字？",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏷️"
   },
   {
@@ -1503,7 +1367,6 @@
     "translation": "учитель, преподаватель",
     "example": "王老师",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👨‍🏫"
   },
   {
@@ -1514,7 +1377,6 @@
     "translation": "профессор",
     "example": "张教授",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🎓"
   },
   {
@@ -1525,7 +1387,6 @@
     "translation": "студент, ученик",
     "example": "我是大学生。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🧑‍🎓"
   },
   {
@@ -1536,7 +1397,6 @@
     "translation": "иностранный студент",
     "example": "俄罗斯留学生",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "✈️"
   },
   {
@@ -1547,7 +1407,6 @@
     "translation": "врач",
     "example": "他是大夫。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🩺"
   },
   {
@@ -1558,7 +1417,6 @@
     "translation": "врач, доктор",
     "example": "看医生",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👨‍⚕️"
   },
   {
@@ -1569,7 +1427,6 @@
     "translation": "инженер",
     "example": "谢工程师",
     "measureWord": "个",
-    "isExtra": true,
     "emoji": "⚙️"
   },
   {
@@ -1580,7 +1437,6 @@
     "translation": "служащий",
     "example": "银行职员",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "💼"
   },
   {
@@ -1591,7 +1447,6 @@
     "translation": "хакер",
     "example": "电脑黑客",
     "measureWord": "个",
-    "isExtra": true,
     "emoji": "💻"
   },
   {
@@ -1602,7 +1457,6 @@
     "translation": "университет",
     "example": "我们大学有十个系。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏛️"
   },
   {
@@ -1613,7 +1467,6 @@
     "translation": "институт",
     "example": "外语学院",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏫"
   },
   {
@@ -1624,7 +1477,6 @@
     "translation": "факультет",
     "example": "英文系",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏢"
   },
   {
@@ -1635,7 +1487,6 @@
     "translation": "группа, класс",
     "example": "我们班有十六个学生。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "👥"
   },
   {
@@ -1646,7 +1497,6 @@
     "translation": "студгородок",
     "example": "大学的学生城很新。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏘️"
   },
   {
@@ -1657,7 +1507,6 @@
     "translation": "аудитория",
     "example": "在教室学习",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🪑"
   },
   {
@@ -1668,7 +1517,6 @@
     "translation": "лаборатория",
     "example": "还有实验室和宿舍。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🔬"
   },
   {
@@ -1679,7 +1527,6 @@
     "translation": "библиотека",
     "example": "我常去图书馆借书。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "📚"
   },
   {
@@ -1690,7 +1537,6 @@
     "translation": "читальный зал",
     "example": "阅览室很大。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "📖"
   },
   {
@@ -1701,7 +1547,6 @@
     "translation": "иностранный язык",
     "example": "学习外语",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🗣️"
   },
   {
@@ -1712,7 +1557,6 @@
     "translation": "китайский язык",
     "example": "我们都学习汉语。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇨🇳"
   },
   {
@@ -1723,7 +1567,6 @@
     "translation": "русский язык",
     "example": "说俄语",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇷🇺"
   },
   {
@@ -1734,7 +1577,6 @@
     "translation": "английский язык",
     "example": "我的英语很好。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇬🇧"
   },
   {
@@ -1745,7 +1587,6 @@
     "translation": "грамматика",
     "example": "汉语语法",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "📐"
   },
   {
@@ -1756,7 +1597,6 @@
     "translation": "устная речь",
     "example": "练习口语",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🎙️"
   },
   {
@@ -1767,7 +1607,6 @@
     "translation": "китайский иероглиф",
     "example": "写汉字",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "漢"
   },
   {
@@ -1778,7 +1617,6 @@
     "translation": "новое слово",
     "example": "复习生词",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "📝"
   },
   {
@@ -1789,7 +1627,6 @@
     "translation": "книга",
     "example": "两本书",
     "measureWord": "本",
-    "isExtra": false,
     "emoji": "📕"
   },
   {
@@ -1800,7 +1637,6 @@
     "translation": "учебник",
     "example": "汉语课本",
     "measureWord": "本",
-    "isExtra": false,
     "emoji": "📘"
   },
   {
@@ -1811,7 +1647,6 @@
     "translation": "словарь",
     "example": "一本汉语词典",
     "measureWord": "本",
-    "isExtra": false,
     "emoji": "📙"
   },
   {
@@ -1822,7 +1657,6 @@
     "translation": "тетрадь",
     "example": "你的本子在我这儿。",
     "measureWord": "本",
-    "isExtra": false,
     "emoji": "📓"
   },
   {
@@ -1833,7 +1667,6 @@
     "translation": "газета",
     "example": "一张报纸",
     "measureWord": "张",
-    "isExtra": false,
     "emoji": "📰"
   },
   {
@@ -1844,7 +1677,6 @@
     "translation": "журнал",
     "example": "几本英文杂志",
     "measureWord": "本",
-    "isExtra": false,
     "emoji": "📑"
   },
   {
@@ -1855,7 +1687,6 @@
     "translation": "иллюстрированный журнал",
     "example": "看画报",
     "measureWord": "本",
-    "isExtra": false,
     "emoji": "🖼️"
   },
   {
@@ -1866,7 +1697,6 @@
     "translation": "карта",
     "example": "一张中国地图",
     "measureWord": "张",
-    "isExtra": false,
     "emoji": "🗺️"
   },
   {
@@ -1877,7 +1707,6 @@
     "translation": "письмо",
     "example": "给朋友写信",
     "measureWord": "封",
-    "isExtra": false,
     "emoji": "✉️"
   },
   {
@@ -1888,7 +1717,6 @@
     "translation": "ручка, кисть",
     "example": "用笔写汉字",
     "measureWord": "支",
-    "isExtra": false,
     "emoji": "🖊️"
   },
   {
@@ -1899,7 +1727,6 @@
     "translation": "бумага",
     "example": "请给我八张纸。",
     "measureWord": "张",
-    "isExtra": false,
     "emoji": "📄"
   },
   {
@@ -1910,7 +1737,6 @@
     "translation": "общежитие",
     "example": "我住在宿舍。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏢"
   },
   {
@@ -1921,7 +1747,6 @@
     "translation": "туалет",
     "example": "厕所在哪儿？",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🚻"
   },
   {
@@ -1932,7 +1757,6 @@
     "translation": "уборная, туалет (вежл.)",
     "example": "请问，洗手间在哪儿？",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🧼"
   },
   {
@@ -1943,7 +1767,6 @@
     "translation": "магазин",
     "example": "我去商店买笔。",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏪"
   },
   {
@@ -1954,7 +1777,6 @@
     "translation": "банк",
     "example": "银行职员",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏦"
   },
   {
@@ -1965,7 +1787,6 @@
     "translation": "больница",
     "example": "去医院",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🏥"
   },
   {
@@ -1976,7 +1797,6 @@
     "translation": "театр",
     "example": "去剧场看京剧",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "🎭"
   },
   {
@@ -1987,7 +1807,6 @@
     "translation": "сиденье, место",
     "example": "这个座位",
     "measureWord": "个",
-    "isExtra": false,
     "emoji": "💺"
   },
   {
@@ -1998,7 +1817,6 @@
     "translation": "машина, транспорт",
     "example": "坐车去",
     "measureWord": "辆",
-    "isExtra": false,
     "emoji": "🚗"
   },
   {
@@ -2009,7 +1827,6 @@
     "translation": "страна",
     "example": "你是哪国人？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🌍"
   },
   {
@@ -2020,7 +1837,6 @@
     "translation": "Китай",
     "example": "我去中国学习。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇨🇳"
   },
   {
@@ -2031,7 +1847,6 @@
     "translation": "Россия",
     "example": "我是俄罗斯人。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇷🇺"
   },
   {
@@ -2042,7 +1857,6 @@
     "translation": "Англия",
     "example": "英国朋友",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇬🇧"
   },
   {
@@ -2053,7 +1867,6 @@
     "translation": "Франция",
     "example": "法国杂志",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇫🇷"
   },
   {
@@ -2064,7 +1877,6 @@
     "translation": "Германия",
     "example": "德国车",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇩🇪"
   },
   {
@@ -2075,7 +1887,6 @@
     "translation": "США",
     "example": "美国留学生",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇺🇸"
   },
   {
@@ -2086,7 +1897,6 @@
     "translation": "Япония",
     "example": "日语书",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🇯🇵"
   },
   {
@@ -2097,7 +1907,6 @@
     "translation": "Пекин",
     "example": "我从北京来。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🏯"
   },
   {
@@ -2108,7 +1917,6 @@
     "translation": "Шанхай",
     "example": "去上海",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🌆"
   },
   {
@@ -2119,7 +1927,6 @@
     "translation": "Великая Китайская стена",
     "example": "去长城",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🧱"
   },
   {
@@ -2130,7 +1937,6 @@
     "translation": "чай",
     "example": "晚上我去他那儿喝茶。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🍵"
   },
   {
@@ -2141,7 +1947,6 @@
     "translation": "вода",
     "example": "喝水",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "💧"
   },
   {
@@ -2152,7 +1957,6 @@
     "translation": "кофе",
     "example": "我不喝咖啡。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "☕"
   },
   {
@@ -2163,7 +1967,6 @@
     "translation": "пиво",
     "example": "喝啤酒",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🍺"
   },
   {
@@ -2174,7 +1977,6 @@
     "translation": "молоко",
     "example": "喝牛奶",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🥛"
   },
   {
@@ -2185,7 +1987,6 @@
     "translation": "пельмени",
     "example": "吃饺子",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🥟"
   },
   {
@@ -2196,7 +1997,6 @@
     "translation": "рыба",
     "example": "年年有余 (игра слов с 鱼)",
     "measureWord": "条",
-    "isExtra": false,
     "emoji": "🐟"
   },
   {
@@ -2207,7 +2007,6 @@
     "translation": "куртка, верхняя одежда",
     "example": "这件上衣不是哥哥的。",
     "measureWord": "件",
-    "isExtra": false,
     "emoji": "🧥"
   },
   {
@@ -2218,7 +2017,6 @@
     "translation": "пальто",
     "example": "一件大衣",
     "measureWord": "件",
-    "isExtra": false,
     "emoji": "🧥"
   },
   {
@@ -2229,7 +2027,6 @@
     "translation": "рубашка, блузка",
     "example": "五件衬衫",
     "measureWord": "件",
-    "isExtra": false,
     "emoji": "👔"
   },
   {
@@ -2240,7 +2037,6 @@
     "translation": "юбка",
     "example": "五条绿裙子",
     "measureWord": "条",
-    "isExtra": false,
     "emoji": "👗"
   },
   {
@@ -2251,7 +2047,6 @@
     "translation": "брюки",
     "example": "我穿哪条裤子？",
     "measureWord": "条",
-    "isExtra": false,
     "emoji": "👖"
   },
   {
@@ -2262,7 +2057,6 @@
     "translation": "зонт",
     "example": "带雨伞",
     "measureWord": "把",
-    "isExtra": false,
     "emoji": "☂️"
   },
   {
@@ -2273,7 +2067,6 @@
     "translation": "цвет",
     "example": "你喜欢什么颜色？",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🎨"
   },
   {
@@ -2284,7 +2077,6 @@
     "translation": "красный",
     "example": "红色裙子",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🔴"
   },
   {
@@ -2295,7 +2087,6 @@
     "translation": "жёлтый",
     "example": "黄色衬衫",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🟡"
   },
   {
@@ -2306,7 +2097,6 @@
     "translation": "зелёный",
     "example": "绿裙子",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🟢"
   },
   {
@@ -2317,7 +2107,6 @@
     "translation": "синий",
     "example": "浅蓝色",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🔵"
   },
   {
@@ -2328,7 +2117,6 @@
     "translation": "чёрный",
     "example": "这条黑裤子",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "⚫"
   },
   {
@@ -2339,7 +2127,6 @@
     "translation": "белый",
     "example": "一件白衬衫",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "⚪"
   },
   {
@@ -2350,7 +2137,6 @@
     "translation": "лицо",
     "example": "洗脸",
     "measureWord": "张",
-    "isExtra": true,
     "emoji": "🙂"
   },
   {
@@ -2361,7 +2147,6 @@
     "translation": "глаза",
     "example": "大眼睛",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "👁️"
   },
   {
@@ -2372,7 +2157,6 @@
     "translation": "уши",
     "example": "耳朵",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "👂"
   },
   {
@@ -2383,7 +2167,6 @@
     "translation": "нос",
     "example": "鼻子",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "👃"
   },
   {
@@ -2394,7 +2177,6 @@
     "translation": "рот",
     "example": "嘴巴",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "👄"
   },
   {
@@ -2405,7 +2187,6 @@
     "translation": "рука (кисть)",
     "example": "洗手",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "✋"
   },
   {
@@ -2416,7 +2197,6 @@
     "translation": "нога",
     "example": "腿",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🦵"
   },
   {
@@ -2427,7 +2207,6 @@
     "translation": "стопа",
     "example": "脚",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🦶"
   },
   {
@@ -2438,7 +2217,6 @@
     "translation": "билет",
     "example": "这张票是你的吗？",
     "measureWord": "张",
-    "isExtra": false,
     "emoji": "🎫"
   },
   {
@@ -2449,7 +2227,6 @@
     "translation": "пекинская опера",
     "example": "这场京剧",
     "measureWord": "场",
-    "isExtra": false,
     "emoji": "🎭"
   },
   {
@@ -2460,7 +2237,6 @@
     "translation": "мультфильм, аниме",
     "example": "我看动画片。",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🎬"
   },
   {
@@ -2471,7 +2247,6 @@
     "translation": "собака",
     "example": "小狗",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🐶"
   },
   {
@@ -2482,7 +2257,6 @@
     "translation": "дождь",
     "example": "下雨",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🌧️"
   },
   {
@@ -2493,7 +2267,6 @@
     "translation": "сейчас",
     "example": "我现在在宿舍。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "⏰"
   },
   {
@@ -2504,7 +2277,6 @@
     "translation": "вечер, вечером",
     "example": "晚上我去喝茶。",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🌙"
   },
   {
@@ -2515,7 +2287,6 @@
     "translation": "привет, здравствуйте",
     "example": "你好！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👋"
   },
   {
@@ -2526,7 +2297,6 @@
     "translation": "скажите пожалуйста",
     "example": "请问，你有几个孩子？",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🙋"
   },
   {
@@ -2537,7 +2307,6 @@
     "translation": "пожалуйста (в ответ на спасибо)",
     "example": "谢谢！— 不客气！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "😊"
   },
   {
@@ -2548,7 +2317,6 @@
     "translation": "не стоит благодарности / не заслуживаю",
     "example": "不敢当！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "🙇"
   },
   {
@@ -2559,7 +2327,6 @@
     "translation": "до свидания",
     "example": "再见！",
     "measureWord": "",
-    "isExtra": false,
     "emoji": "👋"
   },
   {
@@ -2570,7 +2337,6 @@
     "translation": "аптека",
     "example": "去药店买药。",
     "measureWord": "家",
-    "isExtra": true,
     "emoji": "🏥"
   },
   {
@@ -2581,7 +2347,6 @@
     "translation": "лекарство",
     "example": "我给你这种药。",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "💊"
   },
   {
@@ -2592,7 +2357,6 @@
     "translation": "фармацевт",
     "example": "问药剂师",
     "measureWord": "个",
-    "isExtra": true,
     "emoji": "👩‍⚕️"
   },
   {
@@ -2603,7 +2367,6 @@
     "translation": "рецепт",
     "example": "医生开的处方",
     "measureWord": "张",
-    "isExtra": true,
     "emoji": "📋"
   },
   {
@@ -2614,7 +2377,6 @@
     "translation": "симптомы",
     "example": "你有什么症状？",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🤒"
   },
   {
@@ -2625,7 +2387,6 @@
     "translation": "лекарственные препараты",
     "example": "常见药品",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🧪"
   },
   {
@@ -2636,7 +2397,6 @@
     "translation": "инструкция",
     "example": "看药品说明书",
     "measureWord": "张",
-    "isExtra": true,
     "emoji": "📄"
   },
   {
@@ -2647,7 +2407,6 @@
     "translation": "термометр",
     "example": "用体温计",
     "measureWord": "个",
-    "isExtra": true,
     "emoji": "🌡️"
   },
   {
@@ -2658,7 +2417,6 @@
     "translation": "жаропонижающее",
     "example": "买退烧药",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "❄️"
   },
   {
@@ -2669,7 +2427,6 @@
     "translation": "лекарство от простуды",
     "example": "我想买感冒药。",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🤧"
   },
   {
@@ -2680,7 +2437,6 @@
     "translation": "лекарство от кашля",
     "example": "喝止咳药",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "🧴"
   },
   {
@@ -2691,7 +2447,6 @@
     "translation": "пластырь",
     "example": "贴创可贴",
     "measureWord": "张",
-    "isExtra": true,
     "emoji": "🩹"
   },
   {
@@ -2702,7 +2457,6 @@
     "translation": "лекарство от желудка",
     "example": "买胃药",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "💊"
   },
   {
@@ -2713,7 +2467,6 @@
     "translation": "обезболивающее",
     "example": "吃止痛药",
     "measureWord": "",
-    "isExtra": true,
     "emoji": "💊"
   }
 ]

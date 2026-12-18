@@ -15,13 +15,13 @@ function getTodayKey() {
 
 export function createDefaultPlan() {
   return {
-    title: 'Базовый день (Кондрашевский)',
+    title: 'Ежедневный план занятий',
     date: getTodayKey(),
     tasks: [
       { id: 't_cards', label: 'Повторить 15 карточек', targetTab: 'cards', done: false },
       { id: 't_write', label: 'Прописать 5 иероглифов по чертам', targetTab: 'writing', done: false },
       { id: 't_gram', label: 'Пройти 1 блок грамматики', targetTab: 'grammar', done: false },
-      { id: 't_scene', label: 'Разыграть диалог «В аптеке»', targetTab: 'scenes', done: false },
+      { id: 't_scene', label: 'Разыграть тематический диалог', targetTab: 'scenes', done: false },
       { id: 't_game', label: 'Сыграть 1 раунд в мини-игру', targetTab: 'games', done: false }
     ]
   };
@@ -30,7 +30,7 @@ export function createDefaultPlan() {
 export function createEmptyState(username) {
   return {
     username,
-    progress: {},       // { [wordId]: { level: 0..3, reviews: n, lastSeen: iso } }
+    progress: {},       // default status for any missing word is 0 ("Не помню")
     records: {
       sprint: 0,
       measure: 0,
@@ -155,7 +155,6 @@ export async function loadUserState(session) {
     writeLocalUsers(users);
   }
   const st = users[session.username].state;
-  // Reset daily plan checkmarks if date changed
   if (st.plan && st.plan.date !== getTodayKey()) {
     st.plan = {
       ...st.plan,

@@ -62,7 +62,7 @@ export default function ScenesView({ scenes }) {
           </div>
         </div>
 
-        <h4 className="subhead">Лексика сцены (нажмите, чтобы услышать)</h4>
+        <h4 className="subhead">Ключевая лексика (нажмите, чтобы услышать)</h4>
         <div className="scene-vocab-grid">
           {scene.vocab.map((v, idx) => (
             <button key={idx} className="scene-vocab-tile" onClick={() => speakChinese(v.hanzi)}>
@@ -101,7 +101,7 @@ export default function ScenesView({ scenes }) {
 
         {!currentTurn ? (
           <div className="feedback-box ok">
-            Диалог полностью разыгран! Попробуйте отключить пиньинь или перевод и пройти сцену ещё раз.
+            Диалог полностью разыгран! Попробуйте отключить пиньинь или перевод и пройти его ещё раз.
           </div>
         ) : currentTurn.role === 'npc' ? (
           <div className="npc-step">

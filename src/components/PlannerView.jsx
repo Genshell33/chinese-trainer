@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { CalendarCheck, CheckCircle2, Circle, Play, Plus, RotateCcw, Trash2, Trophy } from 'lucide-react';
 import { createDefaultPlan } from '../services/storage';
+import { getWordStatusKey } from '../utils/tts';
 
 const TAB_OPTIONS = [
-  { value: 'cards', label: 'Карточки (SRS)' },
+  { value: 'cards', label: 'Карточки (карусель)' },
   { value: 'writing', label: 'Прописи и черты' },
   { value: 'grammar', label: 'Грамматика' },
-  { value: 'scenes', label: 'Сцены и диалоги' },
+  { value: 'scenes', label: 'Диалоги' },
   { value: 'games', label: 'Мини-игры' },
   { value: 'dict', label: 'Словарь' }
 ];
@@ -23,7 +24,7 @@ export default function PlannerView({ userState, words, onUpdatePlan, onNavigate
   const [draftLabel, setDraftLabel] = useState('');
   const [draftTab, setDraftTab] = useState('cards');
 
-  const learnedCount = Object.values(userState.progress || {}).filter((p) => p.level >= 2).length;
+  const learnedCount = words.filter((w) => getWordStatusKey(userState.progress, w.id) === 'known').length;
   const doneTasks = plan ? plan.tasks.filter((t) => t.done).length : 0;
   const totalTasks = plan ? plan.tasks.length : 0;
   const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
@@ -64,11 +65,11 @@ export default function PlannerView({ userState, words, onUpdatePlan, onNavigate
     <div className="page-stack">
       <div className="stats-grid">
         <div className="stat-card">
-          <span className="stat-label">Всего слов в базе</span>
+          <span className="stat-label">Всего слов</span>
           <strong className="stat-value">{words.length}</strong>
         </div>
         <div className="stat-card">
-          <span className="stat-label">Выучено уверенно</span>
+          <span className="stat-label">Знаю уверенно</span>
           <strong className="stat-value accent">{learnedCount}</strong>
         </div>
         <div className="stat-card">
@@ -107,7 +108,7 @@ export default function PlannerView({ userState, words, onUpdatePlan, onNavigate
 
           {nextTask && (
             <div className="next-action-banner">
-              <div>
+              <div className="banner-text">
                 <div className="muted-sm">Следующий шаг по плану:</div>
                 <strong>{nextTask.label}</strong>
               </div>
@@ -121,10 +122,10 @@ export default function PlannerView({ userState, words, onUpdatePlan, onNavigate
             {plan.tasks.map((task) => (
               <div key={task.id} className={`check-item ${task.done ? 'done' : ''}`}>
                 <button className="check-toggle" onClick={() => toggleTask(task.id)}>
-                  {task.done ? <CheckCircle2 size={20} /> : <Circle size={20} />}
+                  {task.done ? <CheckCircle2 size={20} className="shrink-0" /> : <Circle size={20} className="shrink-0" />}
                   <span>{task.label}</span>
                 </button>
-                <button className="btn btn-ghost btn-sm" onClick={() => onNavigate(task.targetTab)}>
+                <button className="btn btn-ghost btn-sm shrink-0" onClick={() => onNavigate(task.targetTab)}>
                   Перейти →
                 </button>
               </div>
@@ -175,9 +176,11 @@ export default function PlannerView({ userState, words, onUpdatePlan, onNavigate
           <div className="checklist">
             {newTasks.map((t) => (
               <div key={t.id} className="check-item">
-                <span>{t.label} <small className="muted-sm">({TAB_OPTIONS.find((x) => x.value === t.targetTab)?.label})</small></span>
+                <span className="check-text-only">
+                  {t.label} <small className="muted-sm">({TAB_OPTIONS.find((x) => x.value === t.targetTab)?.label})</small>
+                </span>
                 <button
-                  className="btn btn-ghost btn-sm danger"
+                  className="btn btn-ghost btn-sm danger shrink-0"
                   onClick={() => setNewTasks((prev) => prev.filter((x) => x.id !== t.id))}
                 >
                   <Trash2 size={15} />

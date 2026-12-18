@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+const SUPABASE_URL = ((u) => { try { return u ? new URL(u).origin : String(); } catch { return u; } })((import.meta.env.VITE_SUPABASE_URL || String()).trim());
 const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
 export const isCloudEnabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);

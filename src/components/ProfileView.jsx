@@ -196,8 +196,7 @@ export default function ProfileView({ userState, words, sections, onUpdateProfil
       `📚 Словарь: ${stats.known} / ${words.length} выучено (${masteryPct}%) · Повторений: ${stats.totalReviews}`,
       `🔥 Серия: ${stats.streaks.current} дн. (рекорд: ${stats.bestStreak} дн.)`,
       `🏆 Рекорды игр: ${stats.totalRecordPoints} очк. · Достижений: ${stats.unlockedCount}/${stats.achievements.length}`
-    ].join('
-');
+    ].join('\n');
     navigator.clipboard.writeText(text);
     setCopiedStats(true);
     setTimeout(() => setCopiedStats(false), 2200);

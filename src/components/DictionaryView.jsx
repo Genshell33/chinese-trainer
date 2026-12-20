@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { PenTool, Search, Volume2 } from 'lucide-react';
+import { Download, FileText, PenTool, Search, Volume2 } from 'lucide-react';
 import { getWordStatusKey, speakChinese, STATUS_META } from '../utils/tts';
+import { downloadWordsJson, downloadWordsMarkdown } from '../utils/exportWords';
 
 export default function DictionaryView({ words, sections, progress, onPracticeWord }) {
   const [sectionId, setSectionId] = useState('all');
@@ -20,6 +21,8 @@ export default function DictionaryView({ words, sections, progress, onPracticeWo
       );
     });
   }, [words, sectionId, statusFilter, query, progress]);
+
+  const isFiltered = sectionId !== 'all' || statusFilter !== 'all' || query.trim() !== '';
 
   return (
     <div className="page-stack">
@@ -45,6 +48,28 @@ export default function DictionaryView({ words, sections, progress, onPracticeWo
             <option value="unsure">Сомневаюсь</option>
             <option value="known">Знаю уверенно</option>
           </select>
+        </div>
+
+        <div className="dict-export-strip">
+          <span className="muted-sm">
+            Показано: <strong>{filtered.length}</strong> из {words.length}
+          </span>
+          <div className="row-actions">
+            <button
+              className="btn btn-outline btn-sm"
+              onClick={() => downloadWordsJson(filtered, isFiltered ? 'hanzilab-filtered' : 'hanzilab-all')}
+              title="Скачать показанные слова в JSON"
+            >
+              <Download size={14} /> JSON ({filtered.length})
+            </button>
+            <button
+              className="btn btn-outline btn-sm"
+              onClick={() => downloadWordsMarkdown(filtered, sections, progress, isFiltered ? 'hanzilab-filtered' : 'hanzilab-dictionary')}
+              title="Скачать показанные слова в Markdown (.md)"
+            >
+              <FileText size={14} /> Markdown ({filtered.length})
+            </button>
+          </div>
         </div>
       </section>
 

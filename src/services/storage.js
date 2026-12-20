@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_URL = ((u) => { try { return u ? new URL(u).origin : String(); } catch { return u; } })((import.meta.env.VITE_SUPABASE_URL || String()).trim());
+const SUPABASE_URL = ((u) => { try { return u ? new URL(u).origin : ''; } catch { return u; } })((import.meta.env.VITE_SUPABASE_URL || '').trim());
 const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
 export const isCloudEnabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
@@ -93,8 +93,17 @@ export function createEmptyState(username) {
     progress: {},
     records: {
       sprint: 0,
+      hanziBlitz: 0,
+      pinyinRally: 0,
+      toneDetective: 0,
       measure: 0,
-      audio: 0
+      audio: 0,
+      strokeMemory: 0,
+      hanziRepair: 0,
+      memoryPairs: 0,
+      mahjongWords: 0,
+      matchLines: 0,
+      clozeRace: 0
     },
     plan: createDefaultPlan(),
     customWords: [],

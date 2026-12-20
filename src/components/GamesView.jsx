@@ -1,169 +1,195 @@
-import React, { useEffect, useState } from 'react';
-import { Headphones, Play, Timer, Trophy, Volume2 } from 'lucide-react';
-import { speakChinese } from '../utils/tts';
+import React, { useState } from 'react';
+import {
+  Brain,
+  Grid2X2,
+  Headphones,
+  Layers,
+  Link2,
+  Package,
+  Play,
+  Sparkles,
+  Trophy,
+  Wrench,
+  Zap
+} from 'lucide-react';
+import QuizGames from './games/QuizGames';
+import StrokeGames from './games/StrokeGames';
+import PuzzleGames from './games/PuzzleGames';
 
-function pickRandom(arr, n) {
-  return [...arr].sort(() => Math.random() - 0.5).slice(0, n);
-}
+const GAME_CATALOG = [
+  {
+    id: 'sprint',
+    cat: 'speed',
+    engine: 'quiz',
+    title: 'Спринт (漢字 → Перевод)',
+    desc: 'Угадайте максимум переводов за 45 секунд с подсветкой ошибок',
+    icon: Zap
+  },
+  {
+    id: 'hanziBlitz',
+    cat: 'speed',
+    engine: 'quiz',
+    title: 'Иероглиф-молния (Перевод → 漢字)',
+    desc: 'Обратный спринт: по переводу и эмодзи выберите нужный иероглиф',
+    icon: Sparkles
+  },
+  {
+    id: 'pinyinRally',
+    cat: 'speed',
+    engine: 'quiz',
+    title: 'Пиньинь-ралли (漢字 → Пиньинь)',
+    desc: 'Тренировка связки «знак → звучание» на время (45 сек)',
+    icon: Play
+  },
+  {
+    id: 'toneDetective',
+    cat: 'speed',
+    engine: 'quiz',
+    title: 'Тон-детектив (Аудио → Тоны)',
+    desc: 'Прослушайте слово и определите точную схему тонов слогов',
+    icon: Headphones
+  },
+  {
+    id: 'measure',
+    cat: 'speed',
+    engine: 'quiz',
+    title: 'Охота за счётным словом',
+    desc: 'Подбирайте 个 / 本 / 张 / 件 / 条 / 口 к существительным',
+    icon: Package
+  },
+  {
+    id: 'audio',
+    cat: 'speed',
+    engine: 'quiz',
+    title: 'Аудирование (Звук → 漢字)',
+    desc: 'Слушайте китайскую озвучку и выбирайте правильный иероглиф',
+    icon: Headphones
+  },
+  {
+    id: 'strokeMemory',
+    cat: 'strokes',
+    engine: 'stroke',
+    title: 'Черта за чертой (по памяти)',
+    desc: 'Иероглиф исчезает через 2 сек — воспроизведите его по чертам (5 ❤️)',
+    icon: Brain
+  },
+  {
+    id: 'hanziRepair',
+    cat: 'strokes',
+    engine: 'stroke',
+    title: 'Ремонт иероглифа',
+    desc: 'В знаке не хватает 1 черты — дорисуйте её пальцем или выберите деталь',
+    icon: Wrench
+  },
+  {
+    id: 'memoryPairs',
+    cat: 'puzzles',
+    engine: 'puzzle',
+    title: 'Мемори-пары',
+    desc: 'Карточки рубашкой вверх: ищите пары иероглиф ↔ перевод или пиньинь',
+    icon: Grid2X2
+  },
+  {
+    id: 'mahjongWords',
+    cat: 'puzzles',
+    engine: 'puzzle',
+    title: 'Маджонг-слова',
+    desc: 'Разбирайте крайние кости, собирая тройки «漢字 + пиньинь + перевод»',
+    icon: Layers
+  },
+  {
+    id: 'matchLines',
+    cat: 'puzzles',
+    engine: 'puzzle',
+    title: 'Соедини линии',
+    desc: 'Две колонки и реальные линии: соединяйте пары волна за волной (60 сек)',
+    icon: Link2
+  }
+];
 
-export default function GamesView({ words, records, onNewRecord }) {
-  const [gameMode, setGameMode] = useState('sprint'); // sprint | measure | audio
-  const [running, setRunning] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(45);
-  const [score, setScore] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [question, setQuestion] = useState(null);
+export default function GamesView({ words, sections, progress, records, onNewRecord }) {
+  const [cat, setCat] = useState('all'); // all | speed | strokes | puzzles
+  const [activeGameId, setActiveGameId] = useState(null);
 
-  const mwWords = words.filter((w) => ['个', '本', '张', '件', '条', '口', '场'].includes(w.measureWord));
+  const activeGame = GAME_CATALOG.find((g) => g.id === activeGameId);
 
-  function buildQuestion(mode) {
-    if (mode === 'measure' && mwWords.length >= 4) {
-      const target = mwWords[Math.floor(Math.random() * mwWords.length)];
-      const allMws = ['个', '本', '张', '件', '条', '口'];
-      const distractors = pickRandom(allMws.filter((m) => m !== target.measureWord), 3);
-      return {
-        prompt: `${target.hanzi} (${target.translation})`,
-        answer: target.measureWord,
-        options: pickRandom([target.measureWord, ...distractors], 4),
-        speak: target.hanzi
-      };
+  if (activeGame) {
+    if (activeGame.engine === 'quiz') {
+      return (
+        <div className="page-stack narrow">
+          <QuizGames
+            mode={activeGame.id}
+            words={words}
+            record={records?.[activeGame.id] || 0}
+            onNewRecord={onNewRecord}
+            onExit={() => setActiveGameId(null)}
+          />
+        </div>
+      );
     }
-
-    const pool = pickRandom(words, 4);
-    const target = pool[0];
-    if (mode === 'audio') {
-      speakChinese(target.hanzi, 0.85);
-      return {
-        prompt: 'Нажмите на динамик и выберите услышанное слово',
-        answer: target.hanzi,
-        options: pickRandom(pool.map((w) => w.hanzi), 4),
-        speak: target.hanzi
-      };
+    if (activeGame.engine === 'stroke') {
+      return (
+        <div className="page-stack narrow">
+          <StrokeGames
+            mode={activeGame.id}
+            words={words}
+            record={records?.[activeGame.id] || 0}
+            onNewRecord={onNewRecord}
+            onExit={() => setActiveGameId(null)}
+          />
+        </div>
+      );
     }
-
-    return {
-      prompt: target.hanzi,
-      sub: target.pinyin,
-      answer: target.translation,
-      options: pickRandom(pool.map((w) => w.translation), 4),
-      speak: target.hanzi
-    };
+    return (
+      <div className="page-stack narrow">
+        <PuzzleGames
+          mode={activeGame.id}
+          words={words}
+          sections={sections}
+          progress={progress}
+          record={records?.[activeGame.id] || 0}
+          onNewRecord={onNewRecord}
+          onExit={() => setActiveGameId(null)}
+        />
+      </div>
+    );
   }
 
-  function startGame(mode) {
-    setGameMode(mode);
-    setScore(0);
-    setStreak(0);
-    setTimeLeft(45);
-    setRunning(true);
-    setQuestion(buildQuestion(mode));
-  }
-
-  useEffect(() => {
-    if (!running) return;
-    if (timeLeft <= 0) {
-      setRunning(false);
-      if (score > (records[gameMode] || 0)) {
-        onNewRecord(gameMode, score);
-      }
-      return;
-    }
-    const t = setTimeout(() => setTimeLeft((s) => s - 1), 1000);
-    return () => clearTimeout(t);
-  }, [running, timeLeft]);
-
-  function answer(opt) {
-    if (!running || !question) return;
-    if (opt === question.answer) {
-      const nextStreak = streak + 1;
-      setStreak(nextStreak);
-      setScore((s) => s + 10 + Math.min(nextStreak, 5) * 2);
-    } else {
-      setStreak(0);
-    }
-    setQuestion(buildQuestion(gameMode));
-  }
+  const visibleGames = cat === 'all' ? GAME_CATALOG : GAME_CATALOG.filter((g) => g.cat === cat);
 
   return (
-    <div className="page-stack narrow">
-      <div className="stats-grid three">
-        <div className="stat-card">
-          <span className="stat-label">⚡ Спринт</span>
-          <strong className="stat-value"><Trophy size={16} /> {records.sprint || 0}</strong>
+    <div className="page-stack">
+      <section className="card compact-card">
+        <div className="card-header-row">
+          <div>
+            <h2>Мини-игры ({GAME_CATALOG.length})</h2>
+            <p className="muted-sm">Теперь в каждой игре сразу видно, какой ответ верный, а в конце раунда показывается разбор ошибок.</p>
+          </div>
         </div>
-        <div className="stat-card">
-          <span className="stat-label">📦 Счётные слова</span>
-          <strong className="stat-value"><Trophy size={16} /> {records.measure || 0}</strong>
+        <div className="pill-tabs" style={{ marginTop: 10 }}>
+          <button className={cat === 'all' ? 'active' : ''} onClick={() => setCat('all')}>Все ({GAME_CATALOG.length})</button>
+          <button className={cat === 'speed' ? 'active' : ''} onClick={() => setCat('speed')}>⚡ Скорость и звук (6)</button>
+          <button className={cat === 'strokes' ? 'active' : ''} onClick={() => setCat('strokes')}>✍️ Черты (2)</button>
+          <button className={cat === 'puzzles' ? 'active' : ''} onClick={() => setCat('puzzles')}>🧩 Память и логика (3)</button>
         </div>
-        <div className="stat-card">
-          <span className="stat-label">🎧 Аудирование</span>
-          <strong className="stat-value"><Trophy size={16} /> {records.audio || 0}</strong>
-        </div>
+      </section>
+
+      <div className="games-lobby-grid">
+        {visibleGames.map((g) => {
+          const Icon = g.icon;
+          const best = records?.[g.id] || 0;
+          return (
+            <button key={g.id} className="game-card-btn" onClick={() => setActiveGameId(g.id)}>
+              <div className="gc-head">
+                <span className={`gc-icon cat-${g.cat}`}><Icon size={19} /></span>
+                <span className="gc-record"><Trophy size={13} /> {best}</span>
+              </div>
+              <strong>{g.title}</strong>
+              <span className="gc-desc">{g.desc}</span>
+            </button>
+          );
+        })}
       </div>
-
-      {!running ? (
-        <section className="card">
-          <h2>Мини-игры на время (45 сек)</h2>
-          <p className="muted-sm">Рекорды автоматически сохраняются в вашем профиле.</p>
-          {score > 0 && (
-            <div className="feedback-box ok" style={{ margin: '12px 0' }}>
-              Прошлый раунд завершён! Набрано очков: <strong>{score}</strong>
-            </div>
-          )}
-          <div className="game-picker">
-            <button className="game-tile" onClick={() => startGame('sprint')}>
-              <Play size={20} />
-              <div>
-                <strong>Спринт: Иероглиф → Перевод</strong>
-                <span>Максимум верных ответов за 45 секунд</span>
-              </div>
-            </button>
-            <button className="game-tile" onClick={() => startGame('measure')}>
-              <Play size={20} />
-              <div>
-                <strong>Охота за счётным словом</strong>
-                <span>Подбирайте 个 / 本 / 张 / 件 / 条 к существительным</span>
-              </div>
-            </button>
-            <button className="game-tile" onClick={() => startGame('audio')}>
-              <Headphones size={20} />
-              <div>
-                <strong>На слух (Аудирование)</strong>
-                <span>Слушайте китайское слово и выбирайте иероглиф</span>
-              </div>
-            </button>
-          </div>
-        </section>
-      ) : (
-        <section className="card">
-          <div className="card-header-row">
-            <span className="pill-tag"><Timer size={14} /> {timeLeft} сек</span>
-            <strong>Очки: {score} {streak >= 2 ? `🔥 x${streak}` : ''}</strong>
-            <button className="btn btn-ghost btn-sm" onClick={() => setRunning(false)}>Стоп</button>
-          </div>
-
-          <div className="game-stage">
-            {gameMode === 'audio' ? (
-              <button className="btn btn-primary" onClick={() => speakChinese(question.speak, 0.85)}>
-                <Volume2 size={20} /> Прослушать ещё раз
-              </button>
-            ) : (
-              <>
-                <div className="game-prompt">{question.prompt}</div>
-                {question.sub && <div className="pinyin-txt">{question.sub}</div>}
-              </>
-            )}
-          </div>
-
-          <div className="options-grid two">
-            {question.options.map((opt, idx) => (
-              <button key={idx} className="opt-tile lg" onClick={() => answer(opt)}>
-                {opt}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

@@ -241,12 +241,14 @@ export default function App() {
           />
         )}
         {tab === 'grammar' && (
-          <GrammarView exercises={baseExercises} grammarRules={grammarRules} />
+          <GrammarView exercises={baseExercises} grammarRules={grammarRules} records={userState.records} onNewRecord={handleNewRecord} />
         )}
         {tab === 'scenes' && <ScenesView scenes={baseScenes} />}
         {tab === 'games' && (
           <GamesView
             words={allWords}
+            sections={sections}
+            progress={userState.progress}
             records={userState.records}
             onNewRecord={handleNewRecord}
           />
@@ -261,6 +263,9 @@ export default function App() {
         )}
         {tab === 'import' && (
           <ImportJsonView
+            allWords={allWords}
+            sections={sections}
+            progress={userState.progress}
             customWords={userState.customWords || []}
             onImportWords={handleImportWords}
           />

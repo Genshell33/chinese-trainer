@@ -12,6 +12,9 @@ create table if not exists public.user_state (
   updated_at timestamptz not null default now()
 );
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.user_state to authenticated;
+
 alter table public.user_state enable row level security;
 
 drop policy if exists "Users manage own state" on public.user_state;
@@ -19,5 +22,6 @@ drop policy if exists "Users manage own state" on public.user_state;
 create policy "Users manage own state"
 on public.user_state
 for all
+to authenticated
 using (auth.uid() = user_id)
 with check (auth.uid() = user_id);

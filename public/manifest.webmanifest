@@ -3,7 +3,7 @@
   "short_name": "HanziLab",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#faf7f2",
+  "background_color": "#fbf6ee",
   "theme_color": "#b91c1c",
   "icons": [
     {

@@ -12,7 +12,8 @@ import {
   LogOut,
   MessageSquare,
   PenTool,
-  Upload
+  Upload,
+  User
 } from 'lucide-react';
 import baseWords from './data/words.json';
 import sections from './data/sections.json';
@@ -24,8 +25,10 @@ import {
   isCloudEnabled,
   loadUserState,
   logoutAccount,
-  saveUserState
+  saveUserState,
+  touchActiveDay
 } from './services/storage';
+import ChineseDecor from './components/ChineseDecor';
 import AuthScreen from './components/AuthScreen';
 import PlannerView from './components/PlannerView';
 import DictionaryView from './components/DictionaryView';
@@ -35,6 +38,7 @@ import GrammarView from './components/GrammarView';
 import ScenesView from './components/ScenesView';
 import GamesView from './components/GamesView';
 import ImportJsonView from './components/ImportJsonView';
+import ProfileView from './components/ProfileView';
 
 const NAV_ITEMS = [
   { id: 'plan', label: 'План', icon: CalendarCheck },
@@ -44,7 +48,8 @@ const NAV_ITEMS = [
   { id: 'scenes', label: 'Диалоги', icon: MessageSquare },
   { id: 'games', label: 'Игры', icon: Gamepad2 },
   { id: 'dict', label: 'Словарь', icon: BookOpen },
-  { id: 'import', label: 'JSON', icon: Upload }
+  { id: 'import', label: 'JSON', icon: Upload },
+  { id: 'profile', label: 'Профиль', icon: User }
 ];
 
 export default function App() {
@@ -52,7 +57,7 @@ export default function App() {
   const [userState, setUserState] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
-  const [syncStatus, setSyncStatus] = useState('idle'); // idle | saving | saved | error
+  const [syncStatus, setSyncStatus] = useState('idle');
   const [tab, setTab] = useState('plan');
   const [selectedWritingWord, setSelectedWritingWord] = useState(null);
 
@@ -73,6 +78,12 @@ export default function App() {
     })();
   }, []);
 
+  const activeTheme = userState?.profile?.theme || 'imperial';
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', activeTheme);
+  }, [activeTheme]);
+
   async function handleAuth(newSession) {
     setLoadError('');
     setSession(newSession);
@@ -84,7 +95,11 @@ export default function App() {
 
   function updateState(updater) {
     setUserState((prev) => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
+      const nextRaw = typeof updater === 'function' ? updater(prev) : updater;
+      const next = {
+        ...nextRaw,
+        profile: touchActiveDay(nextRaw.profile)
+      };
       setSyncStatus('saving');
       saveUserState(session, next).then((res) => {
         setSyncStatus(res?.ok ? 'saved' : 'error');
@@ -109,6 +124,29 @@ export default function App() {
           lastSeen: new Date().toISOString()
         }
       }
+    }));
+  }
+
+  function handleUpdatePlan(newPlan) {
+    updateState((prev) => {
+      const wasComplete = Boolean(prev.plan?.tasks?.length && prev.plan.tasks.every((t) => t.done));
+      const isNowComplete = Boolean(newPlan?.tasks?.length && newPlan.tasks.every((t) => t.done));
+      const bump = !wasComplete && isNowComplete ? 1 : 0;
+      return {
+        ...prev,
+        plan: newPlan,
+        profile: {
+          ...prev.profile,
+          completedPlans: (prev.profile?.completedPlans || 0) + bump
+        }
+      };
+    });
+  }
+
+  function handleUpdateProfile(newProfile) {
+    updateState((prev) => ({
+      ...prev,
+      profile: newProfile
     }));
   }
 
@@ -139,7 +177,7 @@ export default function App() {
   }
 
   if (loading) {
-    return <div className="loading-screen">Загрузка HanziLab...</div>;
+    return <div className="loading-screen">🏮 Загрузка HanziLab...</div>;
   }
 
   if (!session || !userState) {
@@ -152,11 +190,16 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell theme-${activeTheme}`}>
+      <ChineseDecor theme={activeTheme} />
+
       <header className="topbar">
         <div className="topbar-left" onClick={() => setTab('plan')}>
           <span className="brand-seal sm">汉</span>
-          <strong>HanziLab</strong>
+          <div className="brand-title-col">
+            <strong>HanziLab</strong>
+            <span className="brand-cn-sub">汉语乐园</span>
+          </div>
         </div>
 
         <nav className="desktop-nav">
@@ -168,7 +211,7 @@ export default function App() {
                 className={tab === item.id ? 'active' : ''}
                 onClick={() => setTab(item.id)}
               >
-                <Icon size={16} /> {item.label}
+                <Icon size={15} /> {item.label}
               </button>
             );
           })}
@@ -207,7 +250,15 @@ export default function App() {
             </span>
           </span>
 
-          <span className="user-pill">{userState.username}</span>
+          <button
+            className={`user-pill-btn ${tab === 'profile' ? 'active' : ''}`}
+            onClick={() => setTab('profile')}
+            title="Открыть профиль и статистику"
+          >
+            <span className="up-avatar">{userState.profile?.avatar || '🐉'}</span>
+            <span className="up-name">{userState.profile?.displayName || userState.username}</span>
+          </button>
+
           <button className="btn btn-ghost btn-sm" onClick={handleLogout} title="Выйти">
             <LogOut size={16} />
           </button>
@@ -219,7 +270,7 @@ export default function App() {
           <PlannerView
             userState={userState}
             words={allWords}
-            onUpdatePlan={(plan) => updateState((prev) => ({ ...prev, plan }))}
+            onUpdatePlan={handleUpdatePlan}
             onNavigate={setTab}
           />
         )}
@@ -241,7 +292,12 @@ export default function App() {
           />
         )}
         {tab === 'grammar' && (
-          <GrammarView exercises={baseExercises} grammarRules={grammarRules} records={userState.records} onNewRecord={handleNewRecord} />
+          <GrammarView
+            exercises={baseExercises}
+            grammarRules={grammarRules}
+            records={userState.records}
+            onNewRecord={handleNewRecord}
+          />
         )}
         {tab === 'scenes' && <ScenesView scenes={baseScenes} />}
         {tab === 'games' && (
@@ -268,6 +324,15 @@ export default function App() {
             progress={userState.progress}
             customWords={userState.customWords || []}
             onImportWords={handleImportWords}
+          />
+        )}
+        {tab === 'profile' && (
+          <ProfileView
+            userState={userState}
+            words={allWords}
+            sections={sections}
+            onUpdateProfile={handleUpdateProfile}
+            onNavigate={setTab}
           />
         )}
       </main>

@@ -13,6 +13,7 @@ import {
   UserPlus
 } from 'lucide-react';
 import { isCloudEnabled, loginAccount, registerAccount } from '../services/storage';
+import ChineseDecor, { ChineseDragonEmblem } from './ChineseDecor';
 
 const LOGIN_PREFIXES = [
   'panda', 'lotus', 'dragon', 'jade', 'bamboo', 'hanzi',
@@ -128,8 +129,10 @@ export default function AuthScreen({ onAuth }) {
   }
 
   return (
-    <div className="auth-shell">
-      <div className="auth-card">
+    <div className="auth-shell theme-imperial">
+      <ChineseDecor theme="imperial" />
+      <div className="auth-card cn-frame-card">
+        <ChineseDragonEmblem className="auth-dragon-crest" />
         <div className="auth-brand">
           <div className="brand-seal">汉</div>
           <div>

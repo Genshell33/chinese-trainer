@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_URL = ((u) => { try { return u ? new URL(u).origin : ''; } catch { return u; } })((import.meta.env.VITE_SUPABASE_URL || '').trim());
+const SUPABASE_URL = ((u) => {
+  try { return u ? new URL(u).origin : ''; } catch { return u; }
+})((import.meta.env.VITE_SUPABASE_URL || '').trim());
 const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
 export const isCloudEnabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
@@ -10,15 +12,91 @@ const LOCAL_USERS_KEY = 'hanzilab_users_v1';
 const LOCAL_SESSION_KEY = 'hanzilab_session_v1';
 const VIRTUAL_DOMAIN = 'hanzilab.app';
 
-function getTodayKey() {
+export function getTodayKey() {
   return new Date().toISOString().slice(0, 10);
+}
+
+export function createDefaultRecords() {
+  return {
+    sprint: 0,
+    hanziBlitz: 0,
+    pinyinRally: 0,
+    toneDetective: 0,
+    measure: 0,
+    audio: 0,
+    strokeMemory: 0,
+    hanziRepair: 0,
+    memoryPairs: 0,
+    mahjongWords: 0,
+    matchLines: 0,
+    clozeRace: 0
+  };
+}
+
+export function createDefaultProfile(username = '') {
+  const today = getTodayKey();
+  return {
+    displayName: username || 'Ученик',
+    bio: 'Изучаю китайский язык каждый день 🏮',
+    avatar: '🐉',
+    theme: 'imperial', // imperial | night | jade
+    joinedAt: today,
+    activeDays: [today],
+    bestStreak: 1,
+    completedPlans: 0
+  };
+}
+
+export function computeStreaks(activeDays = []) {
+  const unique = Array.from(new Set(activeDays)).sort();
+  if (!unique.length) return { current: 0, best: 0, totalDays: 0 };
+
+  const toDayNum = (iso) => Math.floor(new Date(iso + 'T00:00:00Z').getTime() / 86400000);
+  const nums = unique.map(toDayNum);
+
+  let best = 1;
+  let run = 1;
+  for (let i = 1; i < nums.length; i++) {
+    if (nums[i] === nums[i - 1] + 1) {
+      run += 1;
+      if (run > best) best = run;
+    } else {
+      run = 1;
+    }
+  }
+
+  const todayNum = toDayNum(getTodayKey());
+  const lastNum = nums[nums.length - 1];
+  let current = 0;
+  if (lastNum === todayNum || lastNum === todayNum - 1) {
+    current = 1;
+    for (let i = nums.length - 2; i >= 0; i--) {
+      if (nums[i] === nums[i + 1] - 1) current += 1;
+      else break;
+    }
+  }
+
+  return { current, best, totalDays: unique.length };
+}
+
+export function touchActiveDay(profile) {
+  const today = getTodayKey();
+  const base = { ...createDefaultProfile(), ...(profile || {}) };
+  const days = Array.isArray(base.activeDays) ? [...base.activeDays] : [];
+  if (!days.includes(today)) {
+    days.push(today);
+  }
+  const { best } = computeStreaks(days);
+  return {
+    ...base,
+    activeDays: days.slice(-365),
+    bestStreak: Math.max(base.bestStreak || 1, best)
+  };
 }
 
 function normalizeEmailFromLogin(login) {
   const clean = login.trim().toLowerCase();
-  if (clean.includes('@')) {
-    return clean;
-  }
+  if (clean.includes('@')) return clean;
   return `${clean}@${VIRTUAL_DOMAIN}`;
 }
 
@@ -49,15 +127,11 @@ function validateLogin(login) {
 function translateAuthError(error) {
   const msg = String(error?.message || error || '');
   const low = msg.toLowerCase();
-  if (low.includes('invalid login credentials')) {
-    return 'Неверный логин или пароль.';
-  }
+  if (low.includes('invalid login credentials')) return 'Неверный логин или пароль.';
   if (low.includes('user already registered') || low.includes('already been registered')) {
     return 'Аккаунт с таким логином уже существует.';
   }
-  if (low.includes('password should be at least')) {
-    return 'Пароль должен быть не короче 6 символов.';
-  }
+  if (low.includes('password should be at least')) return 'Пароль должен быть не короче 6 символов.';
   if (low.includes('email not confirmed')) {
     return 'Вход заблокирован подтверждением почты. В Supabase откройте Authentication → Providers → Email и отключите «Confirm email».';
   }
@@ -90,26 +164,41 @@ export function createDefaultPlan() {
 export function createEmptyState(username) {
   return {
     username,
+    profile: createDefaultProfile(username),
     progress: {},
-    records: {
-      sprint: 0,
-      hanziBlitz: 0,
-      pinyinRally: 0,
-      toneDetective: 0,
-      measure: 0,
-      audio: 0,
-      strokeMemory: 0,
-      hanziRepair: 0,
-      memoryPairs: 0,
-      mahjongWords: 0,
-      matchLines: 0,
-      clozeRace: 0
-    },
+    records: createDefaultRecords(),
     plan: createDefaultPlan(),
     customWords: [],
     customExercises: [],
     customScenes: []
   };
+}
+
+function unpackRecordsAndProfile(rawRecords, username) {
+  const src = rawRecords && typeof rawRecords === 'object' ? rawRecords : {};
+  const embeddedProfile = src.__profile && typeof src.__profile === 'object' ? src.__profile : null;
+  const cleanRecords = { ...createDefaultRecords() };
+  for (const [k, v] of Object.entries(src)) {
+    if (k !== '__profile' && typeof v === 'number') {
+      cleanRecords[k] = v;
+    }
+  }
+  const profile = touchActiveDay({
+    ...createDefaultProfile(username),
+    ...(embeddedProfile || {})
+  });
+  return { records: cleanRecords, profile };
+}
+
+function packRecordsWithProfile(records, profile) {
+  const packed = { ...createDefaultRecords() };
+  for (const [k, v] of Object.entries(records || {})) {
+    if (k !== '__profile' && typeof v === 'number') {
+      packed[k] = v;
+    }
+  }
+  packed.__profile = profile || createDefaultProfile();
+  return packed;
 }
 
 function readLocalUsers() {
@@ -152,16 +241,10 @@ export async function registerAccount(login, password) {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: {
-        data: { username: cleanLogin }
-      }
+      options: { data: { username: cleanLogin } }
     });
-    if (error) {
-      throw new Error(translateAuthError(error));
-    }
-    if (!data.user) {
-      throw new Error('Не удалось создать пользователя в Supabase.');
-    }
+    if (error) throw new Error(translateAuthError(error));
+    if (!data.user) throw new Error('Не удалось создать пользователя в Supabase.');
     if (!data.session) {
       throw new Error(
         'Аккаунт создан, но в Supabase включено подтверждение почты. Отключите «Confirm email» в Authentication → Providers → Email, чтобы входить сразу по логину.'
@@ -171,9 +254,7 @@ export async function registerAccount(login, password) {
     const session = { mode: 'cloud', id: data.user.id, username: cleanLogin };
     const initial = createEmptyState(cleanLogin);
     const saved = await saveUserState(session, initial);
-    if (!saved.ok) {
-      throw new Error(saved.error);
-    }
+    if (!saved.ok) throw new Error(saved.error);
     return session;
   }
 
@@ -199,9 +280,7 @@ export async function loginAccount(login, password) {
   if (isCloudEnabled) {
     const email = normalizeEmailFromLogin(cleanLogin);
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) {
-      throw new Error(translateAuthError(error));
-    }
+    if (error) throw new Error(translateAuthError(error));
     const user = data.user;
     return {
       mode: 'cloud',
@@ -253,22 +332,24 @@ export async function loadUserState(session) {
       .eq('user_id', session.id)
       .maybeSingle();
 
-    if (error) {
-      throw new Error(translateAuthError(error));
-    }
+    if (error) throw new Error(translateAuthError(error));
 
     if (data) {
+      const uname = data.username || session.username;
+      const { records, profile } = unpackRecordsAndProfile(data.records, uname);
       const loaded = {
-        username: data.username || session.username,
+        username: uname,
+        profile,
         progress: data.progress || {},
-        records: data.records || { sprint: 0, measure: 0, audio: 0 },
+        records,
         plan: data.plan === undefined ? createDefaultPlan() : data.plan,
         customWords: data.custom_words || [],
         customExercises: data.custom_exercises || [],
         customScenes: data.custom_scenes || []
       };
       const checked = resetPlanIfNewDay(loaded);
-      if (checked.changed) {
+      const needsTodaySync = !(data.records?.__profile?.activeDays || []).includes(getTodayKey());
+      if (checked.changed || needsTodaySync) {
         await saveUserState(session, checked.state);
       }
       return checked.state;
@@ -284,38 +365,46 @@ export async function loadUserState(session) {
     users[session.username] = { password: '', state: createEmptyState(session.username) };
     writeLocalUsers(users);
   }
-  const checked = resetPlanIfNewDay(users[session.username].state);
-  if (checked.changed) {
-    users[session.username].state = checked.state;
-    writeLocalUsers(users);
-  }
+  const rawSt = users[session.username].state;
+  const mergedState = {
+    ...createEmptyState(session.username),
+    ...rawSt,
+    records: { ...createDefaultRecords(), ...(rawSt.records || {}) },
+    profile: touchActiveDay({
+      ...createDefaultProfile(session.username),
+      ...(rawSt.profile || {})
+    })
+  };
+  const checked = resetPlanIfNewDay(mergedState);
+  users[session.username].state = checked.state;
+  writeLocalUsers(users);
   return checked.state;
 }
 
 export async function saveUserState(session, state) {
   if (!session) return { ok: false, error: 'Нет активной сессии.' };
 
+  const syncedProfile = touchActiveDay(state.profile || createDefaultProfile(state.username || session.username));
+
   if (isCloudEnabled && session.mode === 'cloud') {
     const { error } = await supabase.from('user_state').upsert({
       user_id: session.id,
       username: state.username || session.username,
       progress: state.progress || {},
-      records: state.records || { sprint: 0, measure: 0, audio: 0 },
+      records: packRecordsWithProfile(state.records, syncedProfile),
       plan: state.plan,
       custom_words: state.customWords || [],
       custom_exercises: state.customExercises || [],
       custom_scenes: state.customScenes || [],
       updated_at: new Date().toISOString()
     });
-    if (error) {
-      return { ok: false, error: translateAuthError(error) };
-    }
+    if (error) return { ok: false, error: translateAuthError(error) };
     return { ok: true };
   }
 
   const users = readLocalUsers();
   if (users[session.username]) {
-    users[session.username].state = state;
+    users[session.username].state = { ...state, profile: syncedProfile };
     writeLocalUsers(users);
   }
   return { ok: true };
